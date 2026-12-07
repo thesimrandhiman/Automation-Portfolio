@@ -1,0 +1,145 @@
+name: Android E2E Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 4 * * *' # nightly (09:30 IST)
+  workflow_dispatch:
+    inputs:
+      grep:
+        description: 'Only run tests matching this tag (e.g. @smoke)'
+        required: false
+        default: ''
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  UIAUTOMATOR2_VERSION: '8.7.3'
+
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+
+  e2e:
+    name: E2E on Android API ${{ matrix.api-level }}
+    needs: typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        api-level: [30, 34] # Android 11 and Android 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+
+      - name: Download app under test (SHA-256 verified)
+        run: npm run app:download
+
+      - name: Cache Appium drivers
+        uses: actions/cache@v4
+        with:
+          path: ~/.appium
+          key: appium-uiautomator2-${{ env.UIAUTOMATOR2_VERSION }}
+      - name: Install UiAutomator2 driver
+        run: npx appium driver list --installed 2>&1 | grep -q uiautomator2 || npx appium driver install uiautomator2@${UIAUTOMATOR2_VERSION}
+
+      # emulator is way too slow without this
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Cache AVD snapshot
+        uses: actions/cache@v4
+        id: avd-cache
+        with:
+          path: |
+            ~/.android/avd/*
+            ~/.android/adb*
+          key: avd-${{ matrix.api-level }}-google_apis-x86_64
+
+      - name: Create AVD snapshot for caching
+        if: steps.avd-cache.outputs.cache-hit != 'true'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api-level }}
+          target: google_apis
+          arch: x86_64
+          force-avd-creation: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: false
+          script: echo "Generated AVD snapshot for caching."
+
+      - name: Run tests on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          GREP: ${{ inputs.grep }}
+        with:
+          api-level: ${{ matrix.api-level }}
+          target: google_apis
+          arch: x86_64
+          force-avd-creation: false
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true # fewer flaky waits
+          script: |
+            adb devices
+            if [ -n "$GREP" ]; then npx wdio run wdio.conf.ts --mochaOpts.grep "$GREP"; else npm test; fi
+
+      - name: Upload Allure results, screenshots and Appium logs
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-api-${{ matrix.api-level }}
+          path: |
+            reports/allure-results
+            logs
+
+  report:
+    name: Allure report → GitHub Pages
+    needs: e2e
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: results-api-*
+          path: downloaded
+      - name: Merge results from all API levels and build the report
+        run: |
+          mkdir -p reports/allure-results
+          cp downloaded/*/reports/allure-results/* reports/allure-results/ 2>/dev/null || true
+          npx allure generate reports/allure-results -o reports/allure-report --clean
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: reports/allure-report }
+      - id: deployment
+        uses: actions/deploy-pages@v4
