@@ -1,5 +1,6 @@
 import { type Locator, type Page } from '@playwright/test';
 import { BasePage } from './BasePage';
+import { env } from '@config/env';
 
 export class LoginPage extends BasePage {
   readonly path = '/';
@@ -16,7 +17,7 @@ export class LoginPage extends BasePage {
     this.error = page.getByTestId('error');
   }
 
-  async login(username: string, password: string): Promise<void> {
+  async login(username: string, password: string = env.uiPassword): Promise<void> {
     await this.username.fill(username);
     await this.password.fill(password);
     await this.loginButton.click();

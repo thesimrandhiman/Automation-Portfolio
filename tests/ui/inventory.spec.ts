@@ -1,38 +1,47 @@
 import { test, expect } from '@fixtures';
-import { env } from '@config/env';
 import { products, users } from '@data/users';
-import { type SortOption } from '@pages/InventoryPage';
+import { type InventoryPage, type SortOption } from '@pages/InventoryPage';
+import { parseAmount } from '@utils/money';
+
+const byName = (a: string, b: string): number => a.localeCompare(b);
+const byPrice = (a: string, b: string): number => parseAmount(a) - parseAmount(b);
+
+interface SortCase {
+  option: SortOption;
+  label: string;
+  column: 'itemNames' | 'itemPrices';
+  compare: (a: string, b: string) => number;
+}
+
+const sortCases: SortCase[] = [
+  { option: 'az', label: 'name A to Z', column: 'itemNames', compare: byName },
+  { option: 'za', label: 'name Z to A', column: 'itemNames', compare: (a, b) => byName(b, a) },
+  { option: 'lohi', label: 'price low to high', column: 'itemPrices', compare: byPrice },
+  { option: 'hilo', label: 'price high to low', column: 'itemPrices', compare: (a, b) => byPrice(b, a) },
+];
+
+// work out the expected order first so toHaveText can retry
+async function sortAndExpectOrder(inventoryPage: InventoryPage, c: SortCase): Promise<void> {
+  const column = inventoryPage[c.column];
+  await expect(column.first()).toBeVisible();
+  const expected = (await column.allInnerTexts()).sort(c.compare);
+
+  await inventoryPage.sortBy(c.option);
+  await expect(column).toHaveText(expected);
+}
 
 test.describe('Inventory', () => {
   test.beforeEach(async ({ inventoryPage }) => {
     await inventoryPage.goto();
   });
 
-  const nameSorts: { option: SortOption; label: string; dir: 1 | -1 }[] = [
-    { option: 'az', label: 'A to Z', dir: 1 },
-    { option: 'za', label: 'Z to A', dir: -1 },
-  ];
-  for (const s of nameSorts) {
-    test(`sorts by name ${s.label} @regression`, async ({ inventoryPage }) => {
-      await inventoryPage.sortBy(s.option);
-      const names = await inventoryPage.names();
-      expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b) * s.dir));
+  for (const c of sortCases) {
+    test(`sorts by ${c.label}`, { tag: '@regression' }, async ({ inventoryPage }) => {
+      await sortAndExpectOrder(inventoryPage, c);
     });
   }
 
-  const priceSorts: { option: SortOption; label: string; dir: 1 | -1 }[] = [
-    { option: 'lohi', label: 'low to high', dir: 1 },
-    { option: 'hilo', label: 'high to low', dir: -1 },
-  ];
-  for (const s of priceSorts) {
-    test(`sorts by price ${s.label} @regression`, async ({ inventoryPage }) => {
-      await inventoryPage.sortBy(s.option);
-      const prices = await inventoryPage.prices();
-      expect(prices).toEqual([...prices].sort((a, b) => (a - b) * s.dir));
-    });
-  }
-
-  test('add and remove items updates the cart badge @smoke', async ({ inventoryPage }) => {
+  test('add and remove items updates the cart badge', { tag: '@smoke' }, async ({ inventoryPage }) => {
     await inventoryPage.addToCart(products.backpack, products.bikeLight);
     await expect(inventoryPage.cartBadge).toHaveText('2');
 
@@ -43,10 +52,11 @@ test.describe('Inventory', () => {
     await expect(inventoryPage.cartBadge).toBeHidden();
   });
 
-  test('every product shows a name, price and image @regression', async ({ inventoryPage }) => {
-    const count = await inventoryPage.items.count();
-    for (let i = 0; i < count; i++) {
-      const item = inventoryPage.items.nth(i);
+  test('every product shows a name, price and image', { tag: '@regression' }, async ({ inventoryPage }) => {
+    // all() doesn't wait - an empty list would pass otherwise
+    await expect(inventoryPage.items).toHaveCount(Object.keys(products).length);
+
+    for (const item of await inventoryPage.items.all()) {
       await expect(item.getByTestId('inventory-item-name')).not.toBeEmpty();
       await expect(item.getByTestId('inventory-item-price')).toHaveText(/^\$\d+\.\d{2}$/);
       await expect(item.getByRole('img')).toBeVisible();
@@ -59,12 +69,10 @@ test.describe('Known defects (problem_user)', () => {
 
   // known bug - sorting does nothing for problem_user.
   // marked test.fail so it goes red once it's fixed
-  test('sorting by price is broken for problem_user @regression', async ({ loginPage, inventoryPage }) => {
+  test('sorting by price is broken for problem_user', { tag: '@regression' }, async ({ loginPage, inventoryPage }) => {
     test.fail(true, 'Known defect: sort has no effect for problem_user');
     await loginPage.goto();
-    await loginPage.login(users.problem, env.uiPassword);
-    await inventoryPage.sortBy('lohi');
-    const prices = await inventoryPage.prices();
-    expect(prices).toEqual([...prices].sort((a, b) => a - b));
+    await loginPage.login(users.problem);
+    await sortAndExpectOrder(inventoryPage, sortCases.find((c) => c.option === 'lohi')!);
   });
 });

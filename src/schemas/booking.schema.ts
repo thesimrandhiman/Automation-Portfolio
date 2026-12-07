@@ -22,3 +22,4 @@ export const bookingIdListSchema = z.array(z.object({ bookingid: z.number().int(
 export const authResponseSchema = z.object({ token: z.string().min(1) });
 
 export type Booking = z.infer<typeof bookingSchema>;
+export type CreatedBooking = z.infer<typeof createBookingResponseSchema>;
