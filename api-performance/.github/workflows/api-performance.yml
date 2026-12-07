@@ -1,0 +1,117 @@
+name: API & Performance Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 3 * * *' # nightly stress run (08:30 IST)
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: 'JMeter scenario'
+        type: choice
+        options: [smoke, load, stress, spike]
+        default: load
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  JMETER_VERSION: '5.6.3'
+
+jobs:
+  api-tests:
+    name: API tests (Postman / Newman)
+    runs-on: ubuntu-latest
+    # run our own copy of the api so we don't load test the public one
+    services:
+      restful-booker:
+        image: mwinteringham/restfulbooker:latest
+        ports: ['3001:3001']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Wait for API to be ready
+        run: timeout 120 bash -c 'until curl -fsS -o /dev/null -w "%{http_code}" http://localhost:3001/ping | grep -q 201; do sleep 2; done'
+      - name: Run Postman collection
+        run: npm run test:api
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with: { name: newman-report, path: reports/newman }
+
+  performance:
+    name: Performance (JMeter - ${{ inputs.scenario || (github.event_name == 'schedule' && 'stress') || 'load' }})
+    needs: api-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      restful-booker:
+        image: mwinteringham/restfulbooker:latest
+        ports: ['3001:3001']
+    env:
+      SCENARIO: ${{ inputs.scenario || (github.event_name == 'schedule' && 'stress') || 'load' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - name: Cache JMeter
+        id: cache-jmeter
+        uses: actions/cache@v4
+        with:
+          path: ~/jmeter
+          key: jmeter-${{ env.JMETER_VERSION }}
+      - name: Install JMeter (checksum verified)
+        if: steps.cache-jmeter.outputs.cache-hit != 'true'
+        run: |
+          curl -sSL -o jmeter.tgz "https://dlcdn.apache.org/jmeter/binaries/apache-jmeter-${JMETER_VERSION}.tgz"
+          curl -sSL "https://downloads.apache.org/jmeter/binaries/apache-jmeter-${JMETER_VERSION}.tgz.sha512" | awk '{print $1"  jmeter.tgz"}' | sha512sum -c -
+          mkdir -p ~/jmeter && tar xzf jmeter.tgz -C ~/jmeter --strip-components=1
+      - name: Wait for API to be ready
+        run: timeout 120 bash -c 'until curl -fsS -o /dev/null -w "%{http_code}" http://localhost:3001/ping | grep -q 201; do sleep 2; done'
+      - name: Run JMeter and check SLAs
+        run: JMETER_BIN=~/jmeter/bin/jmeter bash scripts/run-jmeter.sh "$SCENARIO" local
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: jmeter-${{ env.SCENARIO }}
+          path: reports/jmeter
+
+  publish:
+    name: Publish reports to GitHub Pages
+    needs: [api-tests, performance]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: site }
+      - name: Build index page
+        run: |
+          cd site
+          {
+            echo '<!doctype html><meta charset="utf-8"><title>API &amp; Performance reports</title>'
+            echo '<style>body{font-family:system-ui;max-width:640px;margin:4rem auto;padding:0 1rem}a{display:block;margin:.6rem 0;font-size:1.1rem}</style>'
+            echo '<h1>API &amp; Performance reports</h1>'
+            echo "<p>Run <a style='display:inline' href='${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}'>#${{ github.run_number }}</a> &middot; $(date -u '+%Y-%m-%d %H:%M UTC')</p>"
+            [ -f newman-report/index.html ] && echo '<a href="newman-report/index.html">Postman / Newman API test report</a>'
+            for d in jmeter-*/*/dashboard; do [ -d "$d" ] && echo "<a href=\"$d/index.html\">JMeter dashboard: $(basename "$(dirname "$d")")</a>"; done
+          } > index.html
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: deployment
+        uses: actions/deploy-pages@v4
