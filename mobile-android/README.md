@@ -1,12 +1,12 @@
-# mobile-automation-suite
+# mobile-android
 
-[![Android E2E Tests](https://github.com/YOUR_GITHUB_USERNAME/mobile-automation-suite/actions/workflows/android.yml/badge.svg)](https://github.com/YOUR_GITHUB_USERNAME/mobile-automation-suite/actions/workflows/android.yml)
+[![Android E2E Tests](https://github.com/thesimrandhiman/Automation-Portfolio/actions/workflows/android.yml/badge.svg)](https://github.com/thesimrandhiman/Automation-Portfolio/actions/workflows/android.yml)
 
 Android end-to-end tests with Appium, WebdriverIO and TypeScript, run against the Sauce Labs
 [My Demo App](https://github.com/saucelabs/my-demo-app-android) (v2.3.0).
 
 CI runs the suite on two emulators (API 30 and API 34) and publishes an Allure report:
-[latest report](https://YOUR_GITHUB_USERNAME.github.io/mobile-automation-suite/)
+[latest report](https://thesimrandhiman.github.io/Automation-Portfolio/mobile-android/)
 
 ## Setup
 

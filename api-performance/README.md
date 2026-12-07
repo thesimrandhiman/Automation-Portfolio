@@ -1,13 +1,13 @@
-# api-performance-suite
+# api-performance
 
-[![API & Performance Tests](https://github.com/YOUR_GITHUB_USERNAME/api-performance-suite/actions/workflows/api-performance.yml/badge.svg)](https://github.com/YOUR_GITHUB_USERNAME/api-performance-suite/actions/workflows/api-performance.yml)
+[![API & Performance Tests](https://github.com/thesimrandhiman/Automation-Portfolio/actions/workflows/api-performance.yml/badge.svg)](https://github.com/thesimrandhiman/Automation-Portfolio/actions/workflows/api-performance.yml)
 
 API tests (Postman + Newman) and load tests (JMeter) for the
 [restful-booker](https://restful-booker.herokuapp.com/apidoc/index.html) API.
 
 In CI the API runs as a Docker service container (`mwinteringham/restfulbooker`), so the load tests
 hit our own copy instead of the public herokuapp one. Reports are published here:
-[latest reports](https://YOUR_GITHUB_USERNAME.github.io/api-performance-suite/)
+[latest reports](https://thesimrandhiman.github.io/Automation-Portfolio/api-performance/)
 
 ## Postman / Newman
 

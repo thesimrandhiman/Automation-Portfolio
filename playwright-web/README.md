@@ -1,13 +1,13 @@
-# playwright-automation-suite
+# playwright-web
 
-[![Playwright Tests](https://github.com/YOUR_GITHUB_USERNAME/playwright-automation-suite/actions/workflows/playwright.yml/badge.svg)](https://github.com/YOUR_GITHUB_USERNAME/playwright-automation-suite/actions/workflows/playwright.yml)
+[![Playwright Tests](https://github.com/thesimrandhiman/Automation-Portfolio/actions/workflows/playwright.yml/badge.svg)](https://github.com/thesimrandhiman/Automation-Portfolio/actions/workflows/playwright.yml)
 
 UI, API and accessibility tests written with Playwright and TypeScript. I use this repo to try out
 framework patterns outside of work.
 
 - UI tests run against [saucedemo.com](https://www.saucedemo.com) in Chromium, Firefox and WebKit
 - API tests run against [restful-booker](https://restful-booker.herokuapp.com/apidoc/index.html)
-- CI runs on GitHub Actions, split across 4 shards. The HTML report goes to GitHub Pages: [latest report](https://YOUR_GITHUB_USERNAME.github.io/playwright-automation-suite/)
+- CI runs on GitHub Actions, split across 4 shards. The HTML report goes to GitHub Pages: [latest report](https://thesimrandhiman.github.io/Automation-Portfolio/playwright-web/)
 
 ## Running it
 
