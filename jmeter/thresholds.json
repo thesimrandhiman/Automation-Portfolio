@@ -1,0 +1,33 @@
+{
+  "$comment": "ci = local container, public = herokuapp. auth has a higher limit because it's the first request per user (includes the connection setup)",
+  "profiles": {
+    "ci": {
+      "default": {
+        "p95Ms": 300,
+        "p99Ms": 800,
+        "errorRatePct": 1
+      },
+      "labels": {
+        "POST /booking": {
+          "p95Ms": 400
+        },
+        "POST /auth": {
+          "p95Ms": 600
+        }
+      }
+    },
+    "public": {
+      "default": {
+        "p95Ms": 1500,
+        "p99Ms": 3000,
+        "errorRatePct": 2
+      },
+      "labels": {
+        "POST /auth": {
+          "p95Ms": 3000,
+          "p99Ms": 5000
+        }
+      }
+    }
+  }
+}
