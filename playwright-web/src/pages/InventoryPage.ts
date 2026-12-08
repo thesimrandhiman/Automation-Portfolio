@@ -1,5 +1,6 @@
 import { type Locator, type Page } from '@playwright/test';
 import { ProductListPage } from './ProductListPage';
+import { CartPage } from './CartPage';
 
 export type SortOption = 'az' | 'za' | 'lohi' | 'hilo';
 
@@ -30,5 +31,19 @@ export class InventoryPage extends ProductListPage {
 
   async sortBy(option: SortOption): Promise<void> {
     await this.sortSelect.selectOption(option);
+  }
+
+  // read before sorting, so the test can assert with a retrying toHaveText
+  async expectedOrder(column: Locator, compare: (a: string, b: string) => number): Promise<string[]> {
+    await column.first().waitFor(); // allInnerTexts() does not auto-wait
+    return (await column.allInnerTexts()).sort(compare);
+  }
+
+  // inventory -> add products -> cart -> checkout info form
+  async startCheckout(...names: string[]): Promise<void> {
+    await this.goto();
+    await this.addToCart(...names);
+    await this.openCart();
+    await new CartPage(this.page).checkout();
   }
 }

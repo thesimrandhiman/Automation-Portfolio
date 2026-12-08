@@ -9,8 +9,8 @@ test.describe('Accessibility', () => {
     await expectNoCriticalA11yViolations();
   });
 
-  test('checkout form has no critical WCAG violations', { tag: '@regression' }, async ({ startCheckout, expectNoCriticalA11yViolations }) => {
-    await startCheckout(products.backpack);
+  test('checkout form has no critical WCAG violations', { tag: '@regression' }, async ({ inventoryPage, expectNoCriticalA11yViolations }) => {
+    await inventoryPage.startCheckout(products.backpack);
     await expectNoCriticalA11yViolations();
   });
 });

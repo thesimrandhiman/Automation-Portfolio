@@ -1,6 +1,6 @@
 import { test, expect } from '@fixtures';
 import { products, users } from '@data/users';
-import { type InventoryPage, type SortOption } from '@pages/InventoryPage';
+import { type SortOption } from '@pages/InventoryPage';
 import { parseAmount } from '@utils/money';
 
 const byName = (a: string, b: string): number => a.localeCompare(b);
@@ -20,16 +20,6 @@ const sortCases: SortCase[] = [
   { option: 'hilo', label: 'price high to low', column: 'itemPrices', compare: (a, b) => byPrice(b, a) },
 ];
 
-// work out the expected order first so toHaveText can retry
-async function sortAndExpectOrder(inventoryPage: InventoryPage, c: SortCase): Promise<void> {
-  const column = inventoryPage[c.column];
-  await expect(column.first()).toBeVisible();
-  const expected = (await column.allInnerTexts()).sort(c.compare);
-
-  await inventoryPage.sortBy(c.option);
-  await expect(column).toHaveText(expected);
-}
-
 test.describe('Inventory', () => {
   test.beforeEach(async ({ inventoryPage }) => {
     await inventoryPage.goto();
@@ -37,7 +27,10 @@ test.describe('Inventory', () => {
 
   for (const c of sortCases) {
     test(`sorts by ${c.label}`, { tag: '@regression' }, async ({ inventoryPage }) => {
-      await sortAndExpectOrder(inventoryPage, c);
+      const column = inventoryPage[c.column];
+      const expected = await inventoryPage.expectedOrder(column, c.compare);
+      await inventoryPage.sortBy(c.option);
+      await expect(column).toHaveText(expected);
     });
   }
 
@@ -73,6 +66,8 @@ test.describe('Known defects (problem_user)', () => {
     test.fail(true, 'Known defect: sort has no effect for problem_user');
     await loginPage.goto();
     await loginPage.login(users.problem);
-    await sortAndExpectOrder(inventoryPage, sortCases.find((c) => c.option === 'lohi')!);
+    const expected = await inventoryPage.expectedOrder(inventoryPage.itemPrices, byPrice);
+    await inventoryPage.sortBy('lohi');
+    await expect(inventoryPage.itemPrices).toHaveText(expected);
   });
 });

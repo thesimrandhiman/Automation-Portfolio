@@ -11,10 +11,10 @@ export default tseslint.config(
     files: ['tests/**/*.ts', 'src/**/*.ts'],
     rules: {
       ...playwright.configs['flat/recommended'].rules,
-      // these helpers call expect() inside
+      // this fixture calls expect() inside
       'playwright/expect-expect': [
         'warn',
-        { assertFunctionNames: ['expectNoCriticalA11yViolations', 'sortAndExpectOrder'] },
+        { assertFunctionNames: ['expectNoCriticalA11yViolations'] },
       ],
     },
   },

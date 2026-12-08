@@ -15,8 +15,6 @@ interface Fixtures {
   inventoryPage: InventoryPage;
   cartPage: CartPage;
   checkoutPage: CheckoutPage;
-  // inventory -> add products -> cart -> checkout info form
-  startCheckout: (...productNames: string[]) => Promise<void>;
   // fails on critical violations only, full axe output goes in the report
   expectNoCriticalA11yViolations: () => Promise<void>;
   bookingClient: BookingClient;
@@ -32,14 +30,6 @@ export const test = base.extend<Fixtures>({
   inventoryPage: async ({ page }, use) => use(new InventoryPage(page)),
   cartPage: async ({ page }, use) => use(new CartPage(page)),
   checkoutPage: async ({ page }, use) => use(new CheckoutPage(page)),
-
-  startCheckout: async ({ inventoryPage, cartPage }, use) =>
-    use(async (...productNames) => {
-      await inventoryPage.goto();
-      await inventoryPage.addToCart(...productNames);
-      await inventoryPage.openCart();
-      await cartPage.checkout();
-    }),
 
   expectNoCriticalA11yViolations: async ({ page }, use, testInfo) =>
     use(async () => {

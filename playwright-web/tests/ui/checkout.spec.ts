@@ -4,7 +4,7 @@ import { buildCustomer, type Customer } from '@data/customer.factory';
 import { parseAmount, roundCents } from '@utils/money';
 
 test.describe('Checkout', () => {
-  // not using startCheckout here so the cart contents get checked
+  // not using inventoryPage.startCheckout here so the cart contents get checked
   test('user can buy items end to end', { tag: '@smoke' }, async ({ page, inventoryPage, cartPage, checkoutPage }) => {
     const basket = [products.backpack, products.fleeceJacket];
     await inventoryPage.goto();
@@ -22,9 +22,9 @@ test.describe('Checkout', () => {
     await expect(checkoutPage.cartBadge).toBeHidden();
   });
 
-  test('order totals add up: subtotal + tax = total', { tag: '@regression' }, async ({ startCheckout, checkoutPage }) => {
+  test('order totals add up: subtotal + tax = total', { tag: '@regression' }, async ({ inventoryPage, checkoutPage }) => {
     const basket = [products.backpack, products.bikeLight, products.onesie];
-    await startCheckout(...basket);
+    await inventoryPage.startCheckout(...basket);
     await checkoutPage.fillCustomer(buildCustomer());
 
     // allInnerTexts() doesn't wait, this was flaky on webkit without it
@@ -47,8 +47,8 @@ test.describe('Checkout', () => {
   ] as const;
 
   for (const m of missingFields) {
-    test(`requires ${m.field}`, { tag: '@regression' }, async ({ startCheckout, checkoutPage }) => {
-      await startCheckout(products.backpack);
+    test(`requires ${m.field}`, { tag: '@regression' }, async ({ inventoryPage, checkoutPage }) => {
+      await inventoryPage.startCheckout(products.backpack);
 
       const customer: Partial<Customer> = buildCustomer();
       delete customer[m.field];
