@@ -2,68 +2,30 @@
 
 [![Playwright Tests](https://github.com/thesimrandhiman/Automation-Portfolio/actions/workflows/playwright.yml/badge.svg)](https://github.com/thesimrandhiman/Automation-Portfolio/actions/workflows/playwright.yml)
 
-UI, API and accessibility tests written with Playwright and TypeScript. I use this repo to try out
-framework patterns outside of work.
-
-- UI tests run against [saucedemo.com](https://www.saucedemo.com) in Chromium, Firefox and WebKit
-- API tests run against [restful-booker](https://restful-booker.herokuapp.com/apidoc/index.html)
-- CI runs on GitHub Actions, split across 4 shards. The HTML report goes to GitHub Pages: [latest report](https://thesimrandhiman.github.io/Automation-Portfolio/playwright-web/)
-
-## Running it
+Playwright + TypeScript. UI tests on [saucedemo](https://www.saucedemo.com) (chromium, firefox, webkit),
+API tests on [restful-booker](https://restful-booker.herokuapp.com/apidoc/index.html), and some axe
+checks. CI runs in 4 shards, report is [here](https://thesimrandhiman.github.io/Automation-Portfolio/playwright-web/).
 
 ```bash
 npm ci
 npx playwright install
-
-npm test                 # everything
-npm run test:smoke       # @smoke tests only
-npm run test:api         # api only
-npm run test:headed      # chromium, headed
-npm run report
+npm test
 ```
 
-## What's in here
+Other scripts: `test:smoke`, `test:api`, `test:headed`, `report`.
 
-- **UI:** login (valid, invalid, locked out, logout), sorting, cart, checkout including a check that
-  the totals add up, and required fields on the checkout form
-- **API:** booking CRUD, filtering, 404s, auth (no token / bad token), with response schemas checked
-  using zod
-- **Accessibility:** axe scans on the inventory and checkout pages, failing on critical issues only
-  for now
+Covered so far: login, sorting, cart, checkout (incl. totals adding up), booking CRUD + auth on the
+api side with zod schemas, a11y scans on inventory and checkout (only fails on critical for now).
 
-```
-src/
-  pages/      page objects
-  api/        BookingClient
-  fixtures/   custom fixtures (page objects, api client, axe)
-  schemas/    zod schemas for api responses
-  data/       test data + faker builders
-tests/
-  setup/  ui/  api/  a11y/
-```
+Login happens once in a setup project and gets reused via storageState. API tests clean up the
+bookings they create from the fixture so it still happens if the test fails.
 
-## Notes
+Webkit was flaky on the checkout form - sometimes the first field got wiped right after the page
+opened. `CheckoutPage.fillCustomer` now refills a field if the value didn't stick.
 
-- The setup project logs in once and saves `storageState`. UI tests start already logged in, and
-  tests that need a logged-out user override it.
-- Locators use `data-test` attributes (set as `testIdAttribute`) or roles. No CSS or XPath chains.
-- API tests delete whatever bookings they create. That's handled in the fixture, so it still runs
-  when a test fails.
-- The order totals test was flaky on WebKit at first. `allInnerTexts()` doesn't auto-wait, so it
-  sometimes read an empty list. I added an assertion before the read and reran it 5x on all three
-  browsers to make sure it was fixed.
-- Retries are only turned on in CI.
+Bugs I found along the way:
+- saucedemo `problem_user` - sorting doesn't do anything (test is marked `test.fail()`)
+- restful-booker `POST /auth` with a wrong password gives 200 instead of 401
+- restful-booker `DELETE /booking/:id` gives 201
 
-## Bugs found
-
-| App | Issue |
-|---|---|
-| saucedemo | Sorting does nothing when logged in as `problem_user`. The test is marked `test.fail()`. |
-| restful-booker | `POST /auth` with a wrong password returns 200 with a "reason" body instead of 401 |
-| restful-booker | `DELETE /booking/:id` returns 201 |
-
-## TODO
-
-- visual comparison tests (need to run them in the playwright docker image, otherwise screenshots differ between OSes)
-- mobile viewport project
-- slack notification when the nightly run fails
+todo: visual tests (in the docker image so screenshots match), mobile viewport, slack alert on nightly fail
