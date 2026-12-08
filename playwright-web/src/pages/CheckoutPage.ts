@@ -31,21 +31,19 @@ export class CheckoutPage extends ProductListPage {
   }
 
   async fillCustomer(customer: Partial<Customer>): Promise<void> {
-    const fields: [Locator, string | undefined][] = [
-      [this.firstName, customer.firstName],
-      [this.lastName, customer.lastName],
-      [this.postalCode, customer.postalCode],
-    ];
-    const toFill = fields.filter((f): f is [Locator, string] => f[1] !== undefined);
-
-    // on webkit the form sometimes re-renders right after load and wipes the first field,
-    // so check the values stuck and refill if not
-    await expect(async () => {
-      for (const [field, value] of toFill) await field.fill(value);
-      for (const [field, value] of toFill) await expect(field).toHaveValue(value, { timeout: 1_000 });
-    }).toPass({ timeout: 10_000 });
-
+    if (customer.firstName !== undefined) await this.fillAndCheck(this.firstName, customer.firstName);
+    if (customer.lastName !== undefined) await this.fillAndCheck(this.lastName, customer.lastName);
+    if (customer.postalCode !== undefined) await this.fillAndCheck(this.postalCode, customer.postalCode);
     await this.continueButton.click();
+  }
+
+  // webkit sometimes drops a fill right after the page opens (react puts back the empty value).
+  // there's nothing on the page to wait for, so fill again until the value sticks
+  private async fillAndCheck(field: Locator, value: string): Promise<void> {
+    await expect(async () => {
+      await field.fill(value);
+      await expect(field).toHaveValue(value, { timeout: 1_000 });
+    }).toPass({ timeout: 10_000 });
   }
 
   async finish(): Promise<void> {
