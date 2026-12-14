@@ -1,78 +1,78 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="Restful-Booker API Tests" tests="16" time="0.054">
-  <testsuite name="01 Health / Ping" id="e88868cd-4b32-4fd5-a2f2-81fb7d0f477e" timestamp="2026-12-13T17:18:54.894Z" tests="2" failures="0" errors="0" time="0.014">
-    <testcase name="Response time is under SLA" time="0.014" classname="01HealthPing"/>
-    <testcase name="API is up (201)" time="0.014" classname="01HealthPing"/>
+<testsuites name="Restful-Booker API Tests" tests="16" time="0.062">
+  <testsuite name="01 Health / Ping" id="78dc0951-2dc5-40ec-b9c9-e2504bda4eb6" timestamp="2026-12-14T18:54:39.758Z" tests="2" failures="0" errors="0" time="0.017">
+    <testcase name="Response time is under SLA" time="0.017" classname="01HealthPing"/>
+    <testcase name="API is up (201)" time="0.017" classname="01HealthPing"/>
   </testsuite>
-  <testsuite name="02 Auth / Create token" id="d94a5e22-4d2f-4088-bf59-0be83c17f202" timestamp="2026-12-13T17:18:54.894Z" tests="3" failures="0" errors="0" time="0.008">
-    <testcase name="Response time is under SLA" time="0.008" classname="02AuthCreateToken"/>
-    <testcase name="Status 200" time="0.008" classname="02AuthCreateToken"/>
-    <testcase name="Returns a token" time="0.008" classname="02AuthCreateToken"/>
+  <testsuite name="02 Auth / Create token" id="2b869c10-b591-49ea-b9c0-3048929c87cd" timestamp="2026-12-14T18:54:39.758Z" tests="3" failures="0" errors="0" time="0.009">
+    <testcase name="Response time is under SLA" time="0.009" classname="02AuthCreateToken"/>
+    <testcase name="Status 200" time="0.009" classname="02AuthCreateToken"/>
+    <testcase name="Returns a token" time="0.009" classname="02AuthCreateToken"/>
   </testsuite>
-  <testsuite name="02 Auth / Bad credentials are rejected" id="a96a2dcd-9ed2-4b6f-8ff9-96f2074e4099" timestamp="2026-12-13T17:18:54.894Z" tests="4" failures="0" errors="0" time="0.002">
+  <testsuite name="02 Auth / Bad credentials are rejected" id="9b23a34f-e356-4126-b2b5-842d91c14518" timestamp="2026-12-14T18:54:39.758Z" tests="4" failures="0" errors="0" time="0.002">
     <testcase name="Response time is under SLA" time="0.002" classname="02AuthBadCredentialsAreRejected"/>
     <testcase name="No token issued" time="0.002" classname="02AuthBadCredentialsAreRejected"/>
     <testcase name="Reason is Bad credentials" time="0.002" classname="02AuthBadCredentialsAreRejected"/>
     <testcase name="[finding] status is 200, not 401" time="0.002" classname="02AuthBadCredentialsAreRejected"/>
   </testsuite>
-  <testsuite name="03 Booking lifecycle / Create booking" id="f775df30-bbd6-450f-b960-e137d0a9a1fa" timestamp="2026-12-13T17:18:54.894Z" tests="5" failures="0" errors="0" time="0.008">
-    <testcase name="Response time is under SLA" time="0.008" classname="03BookingLifecycleCreateBooking"/>
-    <testcase name="Status 200" time="0.008" classname="03BookingLifecycleCreateBooking"/>
-    <testcase name="Has numeric bookingid" time="0.008" classname="03BookingLifecycleCreateBooking"/>
-    <testcase name="Booking matches schema" time="0.008" classname="03BookingLifecycleCreateBooking"/>
-    <testcase name="Echoes the data sent" time="0.008" classname="03BookingLifecycleCreateBooking"/>
+  <testsuite name="03 Booking lifecycle / Create booking" id="91a0bd46-5609-43d1-935d-be1485ba85b8" timestamp="2026-12-14T18:54:39.758Z" tests="5" failures="0" errors="0" time="0.007">
+    <testcase name="Response time is under SLA" time="0.007" classname="03BookingLifecycleCreateBooking"/>
+    <testcase name="Status 200" time="0.007" classname="03BookingLifecycleCreateBooking"/>
+    <testcase name="Has numeric bookingid" time="0.007" classname="03BookingLifecycleCreateBooking"/>
+    <testcase name="Booking matches schema" time="0.007" classname="03BookingLifecycleCreateBooking"/>
+    <testcase name="Echoes the data sent" time="0.007" classname="03BookingLifecycleCreateBooking"/>
   </testsuite>
-  <testsuite name="03 Booking lifecycle / Get booking by id" id="b7bc4cb4-212a-4eea-a102-ed19052cc6f9" timestamp="2026-12-13T17:18:54.894Z" tests="4" failures="0" errors="0" time="0.003">
-    <testcase name="Response time is under SLA" time="0.003" classname="03BookingLifecycleGetBookingById"/>
-    <testcase name="Status 200" time="0.003" classname="03BookingLifecycleGetBookingById"/>
-    <testcase name="Matches schema" time="0.003" classname="03BookingLifecycleGetBookingById"/>
-    <testcase name="Data was persisted" time="0.003" classname="03BookingLifecycleGetBookingById"/>
+  <testsuite name="03 Booking lifecycle / Get booking by id" id="5a2e7bbb-6f02-4d17-a7b3-7b91d9b0ea3e" timestamp="2026-12-14T18:54:39.758Z" tests="4" failures="0" errors="0" time="0.004">
+    <testcase name="Response time is under SLA" time="0.004" classname="03BookingLifecycleGetBookingById"/>
+    <testcase name="Status 200" time="0.004" classname="03BookingLifecycleGetBookingById"/>
+    <testcase name="Matches schema" time="0.004" classname="03BookingLifecycleGetBookingById"/>
+    <testcase name="Data was persisted" time="0.004" classname="03BookingLifecycleGetBookingById"/>
   </testsuite>
-  <testsuite name="03 Booking lifecycle / Search bookings by name" id="de2af990-b789-4536-a923-36eb2e8f9199" timestamp="2026-12-13T17:18:54.894Z" tests="3" failures="0" errors="0" time="0.002">
+  <testsuite name="03 Booking lifecycle / Search bookings by name" id="200c501d-a868-4af1-8170-b68b71b67e63" timestamp="2026-12-14T18:54:39.758Z" tests="3" failures="0" errors="0" time="0.002">
     <testcase name="Response time is under SLA" time="0.002" classname="03BookingLifecycleSearchBookingsByName"/>
     <testcase name="Status 200" time="0.002" classname="03BookingLifecycleSearchBookingsByName"/>
     <testcase name="Created booking is found" time="0.002" classname="03BookingLifecycleSearchBookingsByName"/>
   </testsuite>
-  <testsuite name="03 Booking lifecycle / Update booking (PUT)" id="8e6894ad-63b1-41b2-bc64-a415ad66cec5" timestamp="2026-12-13T17:18:54.894Z" tests="3" failures="0" errors="0" time="0.002">
-    <testcase name="Response time is under SLA" time="0.002" classname="03BookingLifecycleUpdateBookingPut"/>
-    <testcase name="Status 200" time="0.002" classname="03BookingLifecycleUpdateBookingPut"/>
-    <testcase name="All fields replaced" time="0.002" classname="03BookingLifecycleUpdateBookingPut"/>
+  <testsuite name="03 Booking lifecycle / Update booking (PUT)" id="7133db4c-c237-4658-bef3-1951323c9c76" timestamp="2026-12-14T18:54:39.758Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="Response time is under SLA" time="0.003" classname="03BookingLifecycleUpdateBookingPut"/>
+    <testcase name="Status 200" time="0.003" classname="03BookingLifecycleUpdateBookingPut"/>
+    <testcase name="All fields replaced" time="0.003" classname="03BookingLifecycleUpdateBookingPut"/>
   </testsuite>
-  <testsuite name="03 Booking lifecycle / Partial update (PATCH)" id="f6383efd-1f78-4ea3-ab5c-f0c01c156da7" timestamp="2026-12-13T17:18:54.894Z" tests="3" failures="0" errors="0" time="0.002">
-    <testcase name="Response time is under SLA" time="0.002" classname="03BookingLifecyclePartialUpdatePatch"/>
-    <testcase name="Status 200" time="0.002" classname="03BookingLifecyclePartialUpdatePatch"/>
-    <testcase name="Only patched fields changed" time="0.002" classname="03BookingLifecyclePartialUpdatePatch"/>
+  <testsuite name="03 Booking lifecycle / Partial update (PATCH)" id="fe3a0665-9e74-476c-b01b-e2c691c6e8f6" timestamp="2026-12-14T18:54:39.758Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="Response time is under SLA" time="0.003" classname="03BookingLifecyclePartialUpdatePatch"/>
+    <testcase name="Status 200" time="0.003" classname="03BookingLifecyclePartialUpdatePatch"/>
+    <testcase name="Only patched fields changed" time="0.003" classname="03BookingLifecyclePartialUpdatePatch"/>
   </testsuite>
-  <testsuite name="03 Booking lifecycle / Delete booking" id="911e1368-dfaf-44fe-9d7e-42d165f3e4da" timestamp="2026-12-13T17:18:54.894Z" tests="2" failures="0" errors="0" time="0.002">
-    <testcase name="Response time is under SLA" time="0.002" classname="03BookingLifecycleDeleteBooking"/>
-    <testcase name="[finding] status is 201" time="0.002" classname="03BookingLifecycleDeleteBooking"/>
+  <testsuite name="03 Booking lifecycle / Delete booking" id="e31f36a8-6d6b-43a6-af51-32c8a9bb4f3d" timestamp="2026-12-14T18:54:39.758Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Response time is under SLA" time="0.003" classname="03BookingLifecycleDeleteBooking"/>
+    <testcase name="[finding] status is 201" time="0.003" classname="03BookingLifecycleDeleteBooking"/>
   </testsuite>
-  <testsuite name="03 Booking lifecycle / Deleted booking is gone" id="223e57e4-9b9f-441c-bbf6-2d46388f4ee5" timestamp="2026-12-13T17:18:54.894Z" tests="2" failures="0" errors="0" time="0.002">
+  <testsuite name="03 Booking lifecycle / Deleted booking is gone" id="acec1623-4152-46aa-b1dd-f5f75029fce9" timestamp="2026-12-14T18:54:39.758Z" tests="2" failures="0" errors="0" time="0.002">
     <testcase name="Response time is under SLA" time="0.002" classname="03BookingLifecycleDeletedBookingIsGone"/>
     <testcase name="Status 404" time="0.002" classname="03BookingLifecycleDeletedBookingIsGone"/>
   </testsuite>
-  <testsuite name="04 Negative &amp; security / Setup - create booking" id="ab50bb1a-b7b8-45a7-be42-e55ce2339538" timestamp="2026-12-13T17:18:54.894Z" tests="2" failures="0" errors="0" time="0.002">
+  <testsuite name="04 Negative &amp; security / Setup - create booking" id="83028232-1cab-4726-b257-cb48cc851c3b" timestamp="2026-12-14T18:54:39.758Z" tests="2" failures="0" errors="0" time="0.002">
     <testcase name="Response time is under SLA" time="0.002" classname="04NegativeAmpSecuritySetupCreateBooking"/>
     <testcase name="Status 200" time="0.002" classname="04NegativeAmpSecuritySetupCreateBooking"/>
   </testsuite>
-  <testsuite name="04 Negative &amp; security / Update without token is forbidden" id="832a7628-caf6-47f4-9890-53f0fed49ade" timestamp="2026-12-13T17:18:54.894Z" tests="2" failures="0" errors="0" time="0.001">
-    <testcase name="Response time is under SLA" time="0.001" classname="04NegativeAmpSecurityUpdateWithoutTokenIsForbidden"/>
-    <testcase name="Status 403" time="0.001" classname="04NegativeAmpSecurityUpdateWithoutTokenIsForbidden"/>
+  <testsuite name="04 Negative &amp; security / Update without token is forbidden" id="6ea3fb94-2d59-4da7-a7f4-43a5acddef57" timestamp="2026-12-14T18:54:39.758Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Response time is under SLA" time="0.002" classname="04NegativeAmpSecurityUpdateWithoutTokenIsForbidden"/>
+    <testcase name="Status 403" time="0.002" classname="04NegativeAmpSecurityUpdateWithoutTokenIsForbidden"/>
   </testsuite>
-  <testsuite name="04 Negative &amp; security / Delete with forged token is forbidden" id="46522746-7053-4451-904b-dcf5cfd23e0a" timestamp="2026-12-13T17:18:54.894Z" tests="2" failures="0" errors="0" time="0.001">
+  <testsuite name="04 Negative &amp; security / Delete with forged token is forbidden" id="997d7f20-509d-4a21-ab74-b82e4e1cbd6e" timestamp="2026-12-14T18:54:39.758Z" tests="2" failures="0" errors="0" time="0.001">
     <testcase name="Response time is under SLA" time="0.001" classname="04NegativeAmpSecurityDeleteWithForgedTokenIsForbidden"/>
     <testcase name="Status 403" time="0.001" classname="04NegativeAmpSecurityDeleteWithForgedTokenIsForbidden"/>
   </testsuite>
-  <testsuite name="04 Negative &amp; security / Unknown booking returns 404" id="1ed1e0e1-73d7-4987-98eb-bb3f8897113c" timestamp="2026-12-13T17:18:54.894Z" tests="2" failures="0" errors="0" time="0.002">
+  <testsuite name="04 Negative &amp; security / Unknown booking returns 404" id="4711ed99-e315-49a5-8653-5062a66a7001" timestamp="2026-12-14T18:54:39.758Z" tests="2" failures="0" errors="0" time="0.002">
     <testcase name="Response time is under SLA" time="0.002" classname="04NegativeAmpSecurityUnknownBookingReturns404"/>
     <testcase name="Status 404" time="0.002" classname="04NegativeAmpSecurityUnknownBookingReturns404"/>
   </testsuite>
-  <testsuite name="04 Negative &amp; security / Create with missing fields is rejected" id="12d9d00d-f544-4b01-a9b4-49d9fa9bbc9b" timestamp="2026-12-13T17:18:54.894Z" tests="3" failures="0" errors="0" time="0.002">
+  <testsuite name="04 Negative &amp; security / Create with missing fields is rejected" id="24d1c4ed-e2bc-4897-b099-61d87b90fd68" timestamp="2026-12-14T18:54:39.758Z" tests="3" failures="0" errors="0" time="0.002">
     <testcase name="Response time is under SLA" time="0.002" classname="04NegativeAmpSecurityCreateWithMissingFieldsIsRejected"/>
     <testcase name="Request is not accepted" time="0.002" classname="04NegativeAmpSecurityCreateWithMissingFieldsIsRejected"/>
     <testcase name="[finding] server error instead of 400" time="0.002" classname="04NegativeAmpSecurityCreateWithMissingFieldsIsRejected"/>
   </testsuite>
-  <testsuite name="04 Negative &amp; security / Cleanup - delete booking" id="d7bd2e53-d14a-4046-9c52-e3eb8e657ecc" timestamp="2026-12-13T17:18:54.894Z" tests="2" failures="0" errors="0" time="0.001">
+  <testsuite name="04 Negative &amp; security / Cleanup - delete booking" id="85171ee1-053a-4a55-bdd4-18d8388ace33" timestamp="2026-12-14T18:54:39.758Z" tests="2" failures="0" errors="0" time="0.001">
     <testcase name="Response time is under SLA" time="0.001" classname="04NegativeAmpSecurityCleanupDeleteBooking"/>
     <testcase name="Cleaned up" time="0.001" classname="04NegativeAmpSecurityCleanupDeleteBooking"/>
   </testsuite>
