@@ -1,347 +1,347 @@
-2026-12-14 18:55:25,322 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
-2026-12-14 18:55:25,427 INFO o.a.j.JMeter: Loading user properties from: /home/runner/jmeter/bin/user.properties
-2026-12-14 18:55:25,427 INFO o.a.j.JMeter: Loading system properties from: /home/runner/jmeter/bin/system.properties
-2026-12-14 18:55:25,427 INFO o.a.j.JMeter: Loading additional properties from: /home/runner/work/Automation-Portfolio/Automation-Portfolio/api-performance/jmeter/scenarios/stress.properties
-2026-12-14 18:55:25,427 INFO o.a.j.JMeter: Setting JMeter property: protocol=http
-2026-12-14 18:55:25,427 INFO o.a.j.JMeter: Setting JMeter property: host=localhost
-2026-12-14 18:55:25,427 INFO o.a.j.JMeter: Setting JMeter property: port=3001
-2026-12-14 18:55:25,434 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
-2026-12-14 18:55:25,434 INFO o.a.j.JMeter: Version 5.6.3
-2026-12-14 18:55:25,434 INFO o.a.j.JMeter: java.version=21.0.13.1
-2026-12-14 18:55:25,434 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
-2026-12-14 18:55:25,434 INFO o.a.j.JMeter: os.name=Linux
-2026-12-14 18:55:25,434 INFO o.a.j.JMeter: os.arch=amd64
-2026-12-14 18:55:25,434 INFO o.a.j.JMeter: os.version=7.0.0-1018-aws
-2026-12-14 18:55:25,434 INFO o.a.j.JMeter: file.encoding=UTF-8
-2026-12-14 18:55:25,434 INFO o.a.j.JMeter: java.awt.headless=true
-2026-12-14 18:55:25,435 INFO o.a.j.JMeter: Max memory     =1073741824
-2026-12-14 18:55:25,435 INFO o.a.j.JMeter: Available Processors =4
-2026-12-14 18:55:25,446 INFO o.a.j.JMeter: Default Locale=English (EN)
-2026-12-14 18:55:25,446 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
-2026-12-14 18:55:25,446 INFO o.a.j.JMeter: JMeterHome=/home/runner/jmeter
-2026-12-14 18:55:25,446 INFO o.a.j.JMeter: user.dir  =/home/runner/work/Automation-Portfolio/Automation-Portfolio/api-performance
-2026-12-14 18:55:25,446 INFO o.a.j.JMeter: PWD       =/home/runner/work/Automation-Portfolio/Automation-Portfolio/api-performance
-2026-12-14 18:55:25,448 INFO o.a.j.JMeter: IP: 10.0.133.101 Name: ip-10-0-133-101 FullName: ip-10-0-133-101.us-west-2.compute.internal
-2026-12-14 18:55:25,455 INFO o.a.j.JMeter: Setting property 'jmeter.reportgenerator.outputdir' to:'/home/runner/work/Automation-Portfolio/Automation-Portfolio/api-performance/reports/jmeter/stress/dashboard'
-2026-12-14 18:55:25,457 INFO o.a.j.s.FileServer: Default base='/home/runner/work/Automation-Portfolio/Automation-Portfolio/api-performance'
-2026-12-14 18:55:25,459 INFO o.a.j.s.FileServer: Set new base='/home/runner/work/Automation-Portfolio/Automation-Portfolio/api-performance/jmeter/plans'
-2026-12-14 18:55:25,725 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
-2026-12-14 18:55:25,790 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
-2026-12-14 18:55:25,793 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
-2026-12-14 18:55:25,796 INFO o.a.j.s.SaveService: Loading file: /home/runner/work/Automation-Portfolio/Automation-Portfolio/api-performance/jmeter/plans/booking-journey.jmx
-2026-12-14 18:55:25,835 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
-2026-12-14 18:55:25,835 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
-2026-12-14 18:55:25,835 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
-2026-12-14 18:55:25,835 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
-2026-12-14 18:55:25,835 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
-2026-12-14 18:55:25,835 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
-2026-12-14 18:55:25,896 INFO o.a.j.JMeter: Creating summariser <summary>
-2026-12-14 18:55:25,903 INFO o.a.j.r.d.ReportGenerator: ReportGenerator will use for Parsing the separator: ','
-2026-12-14 18:55:25,903 INFO o.a.j.r.d.ReportGenerator: Will generate report at end of test from  results file: /home/runner/work/Automation-Portfolio/Automation-Portfolio/api-performance/reports/jmeter/stress/results.jtl
-2026-12-14 18:55:25,904 INFO o.a.j.r.d.ReportGenerator: Reading report generator properties from: /home/runner/jmeter/bin/reportgenerator.properties
-2026-12-14 18:55:25,904 INFO o.a.j.r.d.ReportGenerator: Merging with JMeter properties
-2026-12-14 18:55:25,907 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.temp_dir' not found, using default value 'temp' instead.
-2026-12-14 18:55:25,908 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.apdex_per_transaction' not found, using default value 'null' instead.
-2026-12-14 18:55:25,908 INFO o.a.j.r.c.ReportGeneratorConfiguration: apdex_per_transaction is empty, not APDEX per transaction customization
-2026-12-14 18:55:25,909 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.sample_filter' not found, using default value 'null' instead.
-2026-12-14 18:55:25,909 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.report_title' not found, using default value 'null' instead.
-2026-12-14 18:55:25,909 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.start_date' not found, using default value 'null' instead.
-2026-12-14 18:55:25,909 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.end_date' not found, using default value 'null' instead.
-2026-12-14 18:55:25,909 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.date_format' not found, using default value 'null' instead.
-2026-12-14 18:55:25,909 INFO o.a.j.r.c.ReportGeneratorConfiguration: Will use date range start date: null, end date: null
-2026-12-14 18:55:25,911 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.totalTPS.exclude_controllers' not found, using default value 'false' instead.
-2026-12-14 18:55:25,911 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.activeThreadsOverTime.exclude_controllers' not found, using default value 'false' instead.
-2026-12-14 18:55:25,911 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.timeVsThreads.exclude_controllers' not found, using default value 'false' instead.
-2026-12-14 18:55:25,911 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimeDistribution.exclude_controllers' not found, using default value 'false' instead.
-2026-12-14 18:55:25,911 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.transactionsPerSecond.exclude_controllers' not found, using default value 'false' instead.
-2026-12-14 18:55:25,912 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimePercentiles.exclude_controllers' not found, using default value 'false' instead.
-2026-12-14 18:55:25,912 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimePercentilesOverTime.exclude_controllers' not found, using default value 'false' instead.
-2026-12-14 18:55:25,912 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimesOverTime.exclude_controllers' not found, using default value 'false' instead.
-2026-12-14 18:55:25,912 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.connectTimeOverTime.exclude_controllers' not found, using default value 'false' instead.
-2026-12-14 18:55:25,912 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.latenciesOverTime.exclude_controllers' not found, using default value 'false' instead.
-2026-12-14 18:55:25,912 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.filters_only_sample_series' not found, using default value 'true' instead.
-2026-12-14 18:55:25,912 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.series_filter' not found, using default value '' instead.
-2026-12-14 18:55:25,912 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.show_controllers_only' not found, using default value 'false' instead.
-2026-12-14 18:55:25,913 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.filters_only_sample_series' not found, using default value 'true' instead.
-2026-12-14 18:55:25,913 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.series_filter' not found, using default value '' instead.
-2026-12-14 18:55:25,913 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.show_controllers_only' not found, using default value 'false' instead.
-2026-12-14 18:55:25,924 INFO o.a.j.e.StandardJMeterEngine: Running the test!
-2026-12-14 18:55:25,924 INFO o.a.j.s.SampleEvent: List of sample_variables: []
-2026-12-14 18:55:25,924 INFO o.a.j.s.SampleEvent: List of sample_variables: []
-2026-12-14 18:55:25,927 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
-2026-12-14 18:55:25,927 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
-2026-12-14 18:55:25,970 INFO o.a.j.JMeter: Running test (1797274525970)
-2026-12-14 18:55:25,992 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Booking users
-2026-12-14 18:55:25,993 INFO o.a.j.e.StandardJMeterEngine: Starting 100 threads for group Booking users.
-2026-12-14 18:55:25,993 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
-2026-12-14 18:55:25,993 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=100 ramp-up=120 delayedStart=false
-2026-12-14 18:55:26,092 INFO o.a.j.t.ThreadGroup: Started thread group number 1
-2026-12-14 18:55:26,092 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
-2026-12-14 18:55:26,233 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-1
-2026-12-14 18:55:26,234 INFO o.a.j.s.FileServer: Stored: ../data/bookings.csv
-2026-12-14 18:55:26,739 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = ip-10-0-133-101
-2026-12-14 18:55:26,742 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
-2026-12-14 18:55:26,743 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
-2026-12-14 18:55:26,744 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
-2026-12-14 18:55:26,744 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
-2026-12-14 18:55:26,744 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
-2026-12-14 18:55:27,439 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-2
-2026-12-14 18:55:28,632 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-3
-2026-12-14 18:55:29,824 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-4
-2026-12-14 18:55:30,013 INFO o.a.j.r.Summariser: summary +     14 in 00:00:04 =    3.5/s Avg:     4 Min:     2 Max:    30 Err:     0 (0.00%) Active: 4 Started: 4 Finished: 0
-2026-12-14 18:55:31,035 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-5
-2026-12-14 18:55:32,224 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-6
-2026-12-14 18:55:33,432 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-7
-2026-12-14 18:55:34,627 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-8
-2026-12-14 18:55:35,821 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-9
-2026-12-14 18:55:37,025 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-10
-2026-12-14 18:55:38,225 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-11
-2026-12-14 18:55:39,426 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-12
-2026-12-14 18:55:40,616 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-13
-2026-12-14 18:55:41,819 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-14
-2026-12-14 18:55:43,017 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-15
-2026-12-14 18:55:44,215 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-16
-2026-12-14 18:55:45,428 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-17
-2026-12-14 18:55:46,614 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-18
-2026-12-14 18:55:47,824 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-19
-2026-12-14 18:55:49,025 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-20
-2026-12-14 18:55:50,222 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-21
-2026-12-14 18:55:51,412 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-22
-2026-12-14 18:55:52,620 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-23
-2026-12-14 18:55:53,817 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-24
-2026-12-14 18:55:55,014 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-25
-2026-12-14 18:55:56,214 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-26
-2026-12-14 18:55:57,406 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-27
-2026-12-14 18:55:58,611 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-28
-2026-12-14 18:55:59,810 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-29
-2026-12-14 18:56:00,011 INFO o.a.j.r.Summariser: summary +    955 in 00:00:30 =   31.8/s Avg:     1 Min:     0 Max:    10 Err:     0 (0.00%) Active: 29 Started: 29 Finished: 0
-2026-12-14 18:56:00,011 INFO o.a.j.r.Summariser: summary =    969 in 00:00:34 =   28.5/s Avg:     1 Min:     0 Max:    30 Err:     0 (0.00%)
-2026-12-14 18:56:01,005 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-30
-2026-12-14 18:56:02,205 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-31
-2026-12-14 18:56:03,403 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-32
-2026-12-14 18:56:04,604 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-33
-2026-12-14 18:56:05,814 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-34
-2026-12-14 18:56:07,013 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-35
-2026-12-14 18:56:08,213 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-36
-2026-12-14 18:56:09,403 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-37
-2026-12-14 18:56:10,611 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-38
-2026-12-14 18:56:11,806 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-39
-2026-12-14 18:56:13,008 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-40
-2026-12-14 18:56:14,197 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-41
-2026-12-14 18:56:15,396 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-42
-2026-12-14 18:56:16,600 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-43
-2026-12-14 18:56:17,793 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-44
-2026-12-14 18:56:19,001 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-45
-2026-12-14 18:56:20,205 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-46
-2026-12-14 18:56:21,400 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-47
-2026-12-14 18:56:22,600 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-48
-2026-12-14 18:56:23,795 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-49
-2026-12-14 18:56:24,991 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-50
-2026-12-14 18:56:26,195 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-51
-2026-12-14 18:56:27,397 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-52
-2026-12-14 18:56:28,596 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-53
-2026-12-14 18:56:29,792 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-54
-2026-12-14 18:56:30,001 INFO o.a.j.r.Summariser: summary +   2385 in 00:00:30 =   79.5/s Avg:     0 Min:     0 Max:     6 Err:     0 (0.00%) Active: 54 Started: 54 Finished: 0
-2026-12-14 18:56:30,002 INFO o.a.j.r.Summariser: summary =   3354 in 00:01:04 =   52.4/s Avg:     1 Min:     0 Max:    30 Err:     0 (0.00%)
-2026-12-14 18:56:30,996 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-55
-2026-12-14 18:56:32,188 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-56
-2026-12-14 18:56:33,392 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-57
-2026-12-14 18:56:34,580 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-58
-2026-12-14 18:56:35,791 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-59
-2026-12-14 18:56:36,987 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-60
-2026-12-14 18:56:38,178 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-61
-2026-12-14 18:56:39,386 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-62
-2026-12-14 18:56:40,580 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-63
-2026-12-14 18:56:41,772 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-64
-2026-12-14 18:56:42,982 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-65
-2026-12-14 18:56:44,180 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-66
-2026-12-14 18:56:45,378 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-67
-2026-12-14 18:56:46,576 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-68
-2026-12-14 18:56:47,777 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-69
-2026-12-14 18:56:48,971 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-70
-2026-12-14 18:56:50,176 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-71
-2026-12-14 18:56:51,372 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-72
-2026-12-14 18:56:52,570 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-73
-2026-12-14 18:56:53,771 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-74
-2026-12-14 18:56:54,970 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-75
-2026-12-14 18:56:56,167 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-76
-2026-12-14 18:56:57,369 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-77
-2026-12-14 18:56:58,564 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-78
-2026-12-14 18:56:59,766 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-79
-2026-12-14 18:57:00,004 INFO o.a.j.r.Summariser: summary +   3826 in 00:00:30 =  127.5/s Avg:     0 Min:     0 Max:     4 Err:     0 (0.00%) Active: 79 Started: 79 Finished: 0
-2026-12-14 18:57:00,005 INFO o.a.j.r.Summariser: summary =   7180 in 00:01:34 =   76.4/s Avg:     0 Min:     0 Max:    30 Err:     0 (0.00%)
-2026-12-14 18:57:00,955 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-80
-2026-12-14 18:57:02,166 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-81
-2026-12-14 18:57:03,355 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-82
-2026-12-14 18:57:04,551 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-83
-2026-12-14 18:57:05,749 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-84
-2026-12-14 18:57:06,951 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-85
-2026-12-14 18:57:08,150 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-86
-2026-12-14 18:57:09,359 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-87
-2026-12-14 18:57:10,558 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-88
-2026-12-14 18:57:11,758 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-89
-2026-12-14 18:57:12,954 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-90
-2026-12-14 18:57:14,157 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-91
-2026-12-14 18:57:15,351 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-92
-2026-12-14 18:57:16,544 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-93
-2026-12-14 18:57:17,752 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-94
-2026-12-14 18:57:18,950 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-95
-2026-12-14 18:57:20,151 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-96
-2026-12-14 18:57:21,349 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-97
-2026-12-14 18:57:22,533 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-98
-2026-12-14 18:57:23,734 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-99
-2026-12-14 18:57:24,942 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-100
-2026-12-14 18:57:30,001 INFO o.a.j.r.Summariser: summary +   5295 in 00:00:30 =  176.5/s Avg:     0 Min:     0 Max:     6 Err:     0 (0.00%) Active: 100 Started: 100 Finished: 0
-2026-12-14 18:57:30,001 INFO o.a.j.r.Summariser: summary =  12475 in 00:02:04 =  100.6/s Avg:     0 Min:     0 Max:    30 Err:     0 (0.00%)
-2026-12-14 18:58:00,002 INFO o.a.j.r.Summariser: summary +   5862 in 00:00:30 =  195.4/s Avg:     0 Min:     0 Max:     2 Err:     0 (0.00%) Active: 100 Started: 100 Finished: 0
-2026-12-14 18:58:00,002 INFO o.a.j.r.Summariser: summary =  18337 in 00:02:34 =  119.0/s Avg:     0 Min:     0 Max:    30 Err:     0 (0.00%)
-2026-12-14 18:58:30,012 INFO o.a.j.r.Summariser: summary +   5893 in 00:00:30 =  196.4/s Avg:     0 Min:     0 Max:     2 Err:     0 (0.00%) Active: 100 Started: 100 Finished: 0
-2026-12-14 18:58:30,012 INFO o.a.j.r.Summariser: summary =  24230 in 00:03:04 =  131.7/s Avg:     0 Min:     0 Max:    30 Err:     0 (0.00%)
-2026-12-14 18:59:00,004 INFO o.a.j.r.Summariser: summary +   5795 in 00:00:30 =  193.2/s Avg:     0 Min:     0 Max:     4 Err:     0 (0.00%) Active: 100 Started: 100 Finished: 0
-2026-12-14 18:59:00,004 INFO o.a.j.r.Summariser: summary =  30025 in 00:03:34 =  140.3/s Avg:     0 Min:     0 Max:    30 Err:     0 (0.00%)
-2026-12-14 18:59:24,809 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-86
-2026-12-14 18:59:25,046 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-85
-2026-12-14 18:59:25,164 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-52
-2026-12-14 18:59:25,165 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-66
-2026-12-14 18:59:25,198 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-73
-2026-12-14 18:59:25,245 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-43
-2026-12-14 18:59:25,297 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-42
-2026-12-14 18:59:25,305 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-82
-2026-12-14 18:59:25,322 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-48
-2026-12-14 18:59:25,334 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-35
-2026-12-14 18:59:25,385 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-13
-2026-12-14 18:59:25,404 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-53
-2026-12-14 18:59:25,407 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-79
-2026-12-14 18:59:25,413 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-71
-2026-12-14 18:59:25,420 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-2
-2026-12-14 18:59:25,420 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-24
-2026-12-14 18:59:25,425 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-77
-2026-12-14 18:59:25,463 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-95
-2026-12-14 18:59:25,472 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-14
-2026-12-14 18:59:25,478 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-58
-2026-12-14 18:59:25,479 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-78
-2026-12-14 18:59:25,500 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-91
-2026-12-14 18:59:25,510 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-46
-2026-12-14 18:59:25,513 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-5
-2026-12-14 18:59:25,522 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-22
-2026-12-14 18:59:25,538 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-87
-2026-12-14 18:59:25,563 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-36
-2026-12-14 18:59:25,579 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-30
-2026-12-14 18:59:25,620 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-38
-2026-12-14 18:59:25,630 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-70
-2026-12-14 18:59:25,637 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-32
-2026-12-14 18:59:25,640 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-10
-2026-12-14 18:59:25,650 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-8
-2026-12-14 18:59:25,656 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-12
-2026-12-14 18:59:25,658 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-57
-2026-12-14 18:59:25,659 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-84
-2026-12-14 18:59:25,683 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-72
-2026-12-14 18:59:25,713 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-56
-2026-12-14 18:59:25,713 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-39
-2026-12-14 18:59:25,719 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-3
-2026-12-14 18:59:25,727 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-100
-2026-12-14 18:59:25,739 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-69
-2026-12-14 18:59:25,741 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-29
-2026-12-14 18:59:25,744 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-9
-2026-12-14 18:59:25,747 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-26
-2026-12-14 18:59:25,750 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-83
-2026-12-14 18:59:25,754 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-37
-2026-12-14 18:59:25,755 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-21
-2026-12-14 18:59:25,776 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-6
-2026-12-14 18:59:25,788 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-97
-2026-12-14 18:59:25,793 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-67
-2026-12-14 18:59:25,802 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-27
-2026-12-14 18:59:25,819 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-61
-2026-12-14 18:59:25,823 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-18
-2026-12-14 18:59:25,838 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-34
-2026-12-14 18:59:25,843 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-41
-2026-12-14 18:59:25,853 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-25
-2026-12-14 18:59:25,858 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-94
-2026-12-14 18:59:25,866 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-16
-2026-12-14 18:59:25,867 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-33
-2026-12-14 18:59:25,869 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-28
-2026-12-14 18:59:25,873 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-19
-2026-12-14 18:59:25,875 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-98
-2026-12-14 18:59:25,879 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-1
-2026-12-14 18:59:25,882 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-40
-2026-12-14 18:59:25,888 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-80
-2026-12-14 18:59:25,889 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-20
-2026-12-14 18:59:25,895 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-45
-2026-12-14 18:59:25,898 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-62
-2026-12-14 18:59:25,903 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-90
-2026-12-14 18:59:25,925 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-47
-2026-12-14 18:59:25,928 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-7
-2026-12-14 18:59:25,941 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-60
-2026-12-14 18:59:25,946 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-76
-2026-12-14 18:59:25,953 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-75
-2026-12-14 18:59:25,953 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-15
-2026-12-14 18:59:25,953 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-51
-2026-12-14 18:59:25,957 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-89
-2026-12-14 18:59:25,962 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-99
-2026-12-14 18:59:25,964 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-81
-2026-12-14 18:59:25,965 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-63
-2026-12-14 18:59:25,967 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-11
-2026-12-14 18:59:25,972 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-4
-2026-12-14 18:59:25,985 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-31
-2026-12-14 18:59:25,986 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-68
-2026-12-14 18:59:25,986 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-17
-2026-12-14 18:59:25,987 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-54
-2026-12-14 18:59:25,989 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-50
-2026-12-14 18:59:25,994 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-23
-2026-12-14 18:59:26,000 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-49
-2026-12-14 18:59:26,001 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-59
-2026-12-14 18:59:26,008 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-64
-2026-12-14 18:59:26,009 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-88
-2026-12-14 18:59:26,014 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-55
-2026-12-14 18:59:26,018 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-44
-2026-12-14 18:59:26,023 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-74
-2026-12-14 18:59:26,046 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-93
-2026-12-14 18:59:26,049 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-65
-2026-12-14 18:59:26,069 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-92
-2026-12-14 18:59:26,076 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-96
-2026-12-14 18:59:26,077 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
-2026-12-14 18:59:26,077 INFO o.a.j.s.FileServer: Close: ../data/bookings.csv
-2026-12-14 18:59:26,077 INFO o.a.j.r.Summariser: summary +   5117 in 00:00:26 =  196.3/s Avg:     0 Min:     0 Max:     7 Err:     0 (0.00%) Active: 0 Started: 100 Finished: 100
-2026-12-14 18:59:26,077 INFO o.a.j.r.Summariser: summary =  35142 in 00:04:00 =  146.4/s Avg:     0 Min:     0 Max:    30 Err:     0 (0.00%)
-2026-12-14 18:59:26,077 INFO o.a.j.JMeter: Generating Dashboard
-2026-12-14 18:59:26,078 INFO o.a.j.r.d.ReportGenerator: Flushing result collector before report Generation
-2026-12-14 18:59:26,086 INFO o.a.j.r.p.NormalizerSampleConsumer: Using format, 'ms', to parse timeStamp field
-2026-12-14 18:59:26,602 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.AggregateConsumer#stopProducing(): beginDate produced 0 samples
-2026-12-14 18:59:26,602 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.AggregateConsumer#stopProducing(): endDate produced 0 samples
-2026-12-14 18:59:26,603 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.ApdexSummaryConsumer#stopProducing(): apdexSummary produced 0 samples
-2026-12-14 18:59:26,603 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.RequestsSummaryConsumer#stopProducing(): requestsSummary produced 0 samples
-2026-12-14 18:59:26,614 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.StatisticsSummaryConsumer#stopProducing(): statisticsSummary produced 0 samples
-2026-12-14 18:59:26,616 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.Top5ErrorsBySamplerConsumer#stopProducing(): top5ErrorsBySampler produced 0 samples
-2026-12-14 18:59:26,616 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.ErrorsSummaryConsumer#stopProducing(): errorsSummary produced 0 samples
-2026-12-14 18:59:26,616 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.HitsPerSecondGraphConsumer#stopProducing(): hitsPerSecond produced 0 samples
-2026-12-14 18:59:26,830 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.LatencyVSRequestGraphConsumer#stopProducing(): latencyVsRequest produced 0 samples
-2026-12-14 18:59:26,833 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.SyntheticResponseTimeDistributionGraphConsumer#stopProducing(): syntheticResponseTimeDistribution produced 0 samples
-2026-12-14 18:59:26,833 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.BytesThroughputGraphConsumer#stopProducing(): bytesThroughputOverTime produced 0 samples
-2026-12-14 18:59:26,833 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.CodesPerSecondGraphConsumer#stopProducing(): codesPerSecond produced 0 samples
-2026-12-14 18:59:27,015 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeVSRequestGraphConsumer#stopProducing(): responseTimeVsRequest produced 0 samples
-2026-12-14 18:59:27,017 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): startIntervalControlerFilter produced 245994 samples
-2026-12-14 18:59:27,017 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TotalTPSGraphConsumer#stopProducing(): totalTPS produced 0 samples
-2026-12-14 18:59:27,017 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ActiveThreadsGraphConsumer#stopProducing(): activeThreadsOverTime produced 0 samples
-2026-12-14 18:59:27,017 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TimeVSThreadGraphConsumer#stopProducing(): timeVsThreads produced 0 samples
-2026-12-14 18:59:27,017 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeDistributionGraphConsumer#stopProducing(): responseTimeDistribution produced 0 samples
-2026-12-14 18:59:27,018 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TransactionsPerSecondGraphConsumer#stopProducing(): transactionsPerSecond produced 0 samples
-2026-12-14 18:59:27,018 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimePercentilesGraphConsumer#stopProducing(): responseTimePercentiles produced 0 samples
-2026-12-14 18:59:27,018 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimePercentilesOverTimeGraphConsumer#stopProducing(): responseTimePercentilesOverTime produced 0 samples
-2026-12-14 18:59:27,021 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeOverTimeGraphConsumer#stopProducing(): responseTimesOverTime produced 0 samples
-2026-12-14 18:59:27,021 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ConnectTimeOverTimeGraphConsumer#stopProducing(): connectTimeOverTime produced 0 samples
-2026-12-14 18:59:27,021 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.LatencyOverTimeGraphConsumer#stopProducing(): latenciesOverTime produced 0 samples
-2026-12-14 18:59:27,021 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): nameFilter produced 527130 samples
-2026-12-14 18:59:27,021 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): dateRangeFilter produced 105426 samples
-2026-12-14 18:59:27,021 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.NormalizerSampleConsumer#stopProducing(): normalizer produced 35142 samples
-2026-12-14 18:59:27,022 INFO o.a.j.r.p.CsvFileSampleSource: produce(): 35142 samples produced in 919ms on channel 0
-2026-12-14 18:59:27,022 INFO o.a.j.r.d.ReportGenerator: Exporting data using exporter:'json' of className:'org.apache.jmeter.report.dashboard.JsonExporter'
-2026-12-14 18:59:27,070 INFO o.a.j.r.d.JsonExporter: Found data for consumer statisticsSummary in context
-2026-12-14 18:59:27,070 INFO o.a.j.r.d.JsonExporter: Creating statistics for overall
-2026-12-14 18:59:27,071 INFO o.a.j.r.d.JsonExporter: Creating statistics for other transactions
-2026-12-14 18:59:27,071 INFO o.a.j.r.d.JsonExporter: Checking output folder
-2026-12-14 18:59:27,071 INFO o.a.j.r.d.JsonExporter: Writing statistics JSON to /home/runner/work/Automation-Portfolio/Automation-Portfolio/api-performance/reports/jmeter/stress/dashboard/statistics.json
-2026-12-14 18:59:27,106 INFO o.a.j.r.d.ReportGenerator: Exporting data using exporter:'html' of className:'org.apache.jmeter.report.dashboard.HtmlTemplateExporter'
-2026-12-14 18:59:27,108 INFO o.a.j.r.d.HtmlTemplateExporter: Will generate dashboard in folder: /home/runner/work/Automation-Portfolio/Automation-Portfolio/api-performance/reports/jmeter/stress/dashboard
-2026-12-14 18:59:27,185 INFO o.a.j.r.d.HtmlTemplateExporter: Report will be generated in: /home/runner/work/Automation-Portfolio/Automation-Portfolio/api-performance/reports/jmeter/stress/dashboard, creating folder structure
-2026-12-14 18:59:27,186 INFO o.a.j.r.d.TemplateVisitor: Copying folder from '/home/runner/jmeter/bin/report-template' to '/home/runner/work/Automation-Portfolio/Automation-Portfolio/api-performance/reports/jmeter/stress/dashboard', got message: /home/runner/work/Automation-Portfolio/Automation-Portfolio/api-performance/reports/jmeter/stress/dashboard, found non empty folder with following content [/home/runner/work/Automation-Portfolio/Automation-Portfolio/api-performance/reports/jmeter/stress/dashboard/statistics.json], will be ignored
-2026-12-14 18:59:27,298 INFO o.a.j.JMeter: Dashboard generated
+2026-12-15 22:52:58,664 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-12-15 22:52:58,760 INFO o.a.j.JMeter: Loading user properties from: /home/runner/jmeter/bin/user.properties
+2026-12-15 22:52:58,760 INFO o.a.j.JMeter: Loading system properties from: /home/runner/jmeter/bin/system.properties
+2026-12-15 22:52:58,761 INFO o.a.j.JMeter: Loading additional properties from: /home/runner/work/Automation-Portfolio/Automation-Portfolio/api-performance/jmeter/scenarios/stress.properties
+2026-12-15 22:52:58,761 INFO o.a.j.JMeter: Setting JMeter property: protocol=http
+2026-12-15 22:52:58,761 INFO o.a.j.JMeter: Setting JMeter property: host=localhost
+2026-12-15 22:52:58,761 INFO o.a.j.JMeter: Setting JMeter property: port=3001
+2026-12-15 22:52:58,786 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-12-15 22:52:58,786 INFO o.a.j.JMeter: Version 5.6.3
+2026-12-15 22:52:58,786 INFO o.a.j.JMeter: java.version=21.0.13.1
+2026-12-15 22:52:58,786 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-12-15 22:52:58,786 INFO o.a.j.JMeter: os.name=Linux
+2026-12-15 22:52:58,786 INFO o.a.j.JMeter: os.arch=amd64
+2026-12-15 22:52:58,786 INFO o.a.j.JMeter: os.version=7.0.0-1020-azure
+2026-12-15 22:52:58,786 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-12-15 22:52:58,787 INFO o.a.j.JMeter: java.awt.headless=true
+2026-12-15 22:52:58,787 INFO o.a.j.JMeter: Max memory     =1073741824
+2026-12-15 22:52:58,787 INFO o.a.j.JMeter: Available Processors =4
+2026-12-15 22:52:58,832 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-12-15 22:52:58,832 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-12-15 22:52:58,832 INFO o.a.j.JMeter: JMeterHome=/home/runner/jmeter
+2026-12-15 22:52:58,833 INFO o.a.j.JMeter: user.dir  =/home/runner/work/Automation-Portfolio/Automation-Portfolio/api-performance
+2026-12-15 22:52:58,833 INFO o.a.j.JMeter: PWD       =/home/runner/work/Automation-Portfolio/Automation-Portfolio/api-performance
+2026-12-15 22:52:58,833 INFO o.a.j.JMeter: IP: 10.1.0.218 Name: runnervm5g69j FullName: runnervm5g69j.viypvez4kbcujobm2zt5nm4qvb.bx.internal.cloudapp.net
+2026-12-15 22:52:58,844 INFO o.a.j.JMeter: Setting property 'jmeter.reportgenerator.outputdir' to:'/home/runner/work/Automation-Portfolio/Automation-Portfolio/api-performance/reports/jmeter/stress/dashboard'
+2026-12-15 22:52:58,846 INFO o.a.j.s.FileServer: Default base='/home/runner/work/Automation-Portfolio/Automation-Portfolio/api-performance'
+2026-12-15 22:52:58,856 INFO o.a.j.s.FileServer: Set new base='/home/runner/work/Automation-Portfolio/Automation-Portfolio/api-performance/jmeter/plans'
+2026-12-15 22:52:59,210 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-12-15 22:52:59,318 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-12-15 22:52:59,321 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-12-15 22:52:59,324 INFO o.a.j.s.SaveService: Loading file: /home/runner/work/Automation-Portfolio/Automation-Portfolio/api-performance/jmeter/plans/booking-journey.jmx
+2026-12-15 22:52:59,382 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-15 22:52:59,382 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-15 22:52:59,382 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-15 22:52:59,382 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-15 22:52:59,382 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-12-15 22:52:59,382 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-12-15 22:52:59,475 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-12-15 22:52:59,484 INFO o.a.j.r.d.ReportGenerator: ReportGenerator will use for Parsing the separator: ','
+2026-12-15 22:52:59,484 INFO o.a.j.r.d.ReportGenerator: Will generate report at end of test from  results file: /home/runner/work/Automation-Portfolio/Automation-Portfolio/api-performance/reports/jmeter/stress/results.jtl
+2026-12-15 22:52:59,484 INFO o.a.j.r.d.ReportGenerator: Reading report generator properties from: /home/runner/jmeter/bin/reportgenerator.properties
+2026-12-15 22:52:59,484 INFO o.a.j.r.d.ReportGenerator: Merging with JMeter properties
+2026-12-15 22:52:59,488 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.temp_dir' not found, using default value 'temp' instead.
+2026-12-15 22:52:59,490 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.apdex_per_transaction' not found, using default value 'null' instead.
+2026-12-15 22:52:59,490 INFO o.a.j.r.c.ReportGeneratorConfiguration: apdex_per_transaction is empty, not APDEX per transaction customization
+2026-12-15 22:52:59,490 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.sample_filter' not found, using default value 'null' instead.
+2026-12-15 22:52:59,491 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.report_title' not found, using default value 'null' instead.
+2026-12-15 22:52:59,491 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.start_date' not found, using default value 'null' instead.
+2026-12-15 22:52:59,491 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.end_date' not found, using default value 'null' instead.
+2026-12-15 22:52:59,491 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.date_format' not found, using default value 'null' instead.
+2026-12-15 22:52:59,491 INFO o.a.j.r.c.ReportGeneratorConfiguration: Will use date range start date: null, end date: null
+2026-12-15 22:52:59,494 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.totalTPS.exclude_controllers' not found, using default value 'false' instead.
+2026-12-15 22:52:59,494 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.activeThreadsOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-15 22:52:59,494 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.timeVsThreads.exclude_controllers' not found, using default value 'false' instead.
+2026-12-15 22:52:59,494 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimeDistribution.exclude_controllers' not found, using default value 'false' instead.
+2026-12-15 22:52:59,494 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.transactionsPerSecond.exclude_controllers' not found, using default value 'false' instead.
+2026-12-15 22:52:59,494 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimePercentiles.exclude_controllers' not found, using default value 'false' instead.
+2026-12-15 22:52:59,495 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimePercentilesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-15 22:52:59,495 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-15 22:52:59,495 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.connectTimeOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-15 22:52:59,495 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.latenciesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-15 22:52:59,496 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.filters_only_sample_series' not found, using default value 'true' instead.
+2026-12-15 22:52:59,496 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.series_filter' not found, using default value '' instead.
+2026-12-15 22:52:59,496 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.show_controllers_only' not found, using default value 'false' instead.
+2026-12-15 22:52:59,497 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.filters_only_sample_series' not found, using default value 'true' instead.
+2026-12-15 22:52:59,497 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.series_filter' not found, using default value '' instead.
+2026-12-15 22:52:59,497 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.show_controllers_only' not found, using default value 'false' instead.
+2026-12-15 22:52:59,522 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-12-15 22:52:59,522 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-15 22:52:59,523 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-15 22:52:59,530 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-12-15 22:52:59,530 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-12-15 22:52:59,601 INFO o.a.j.JMeter: Running test (1797375179601)
+2026-12-15 22:52:59,633 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Booking users
+2026-12-15 22:52:59,633 INFO o.a.j.e.StandardJMeterEngine: Starting 100 threads for group Booking users.
+2026-12-15 22:52:59,633 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-15 22:52:59,633 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=100 ramp-up=120 delayedStart=false
+2026-12-15 22:52:59,821 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-12-15 22:52:59,821 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-12-15 22:52:59,891 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-1
+2026-12-15 22:52:59,893 INFO o.a.j.s.FileServer: Stored: ../data/bookings.csv
+2026-12-15 22:52:59,972 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = runnervm5g69j
+2026-12-15 22:52:59,978 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-12-15 22:52:59,980 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-12-15 22:52:59,980 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-12-15 22:52:59,980 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-12-15 22:52:59,980 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-12-15 22:53:00,155 INFO o.a.j.r.Summariser: summary +      1 in 00:00:01 =    1.8/s Avg:    52 Min:    52 Max:    52 Err:     0 (0.00%) Active: 1 Started: 1 Finished: 0
+2026-12-15 22:53:01,102 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-2
+2026-12-15 22:53:02,300 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-3
+2026-12-15 22:53:03,483 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-4
+2026-12-15 22:53:04,682 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-5
+2026-12-15 22:53:05,895 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-6
+2026-12-15 22:53:07,076 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-7
+2026-12-15 22:53:08,290 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-8
+2026-12-15 22:53:09,485 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-9
+2026-12-15 22:53:10,673 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-10
+2026-12-15 22:53:11,877 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-11
+2026-12-15 22:53:13,077 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-12
+2026-12-15 22:53:14,269 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-13
+2026-12-15 22:53:15,477 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-14
+2026-12-15 22:53:16,679 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-15
+2026-12-15 22:53:17,883 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-16
+2026-12-15 22:53:19,080 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-17
+2026-12-15 22:53:20,264 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-18
+2026-12-15 22:53:21,460 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-19
+2026-12-15 22:53:22,663 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-20
+2026-12-15 22:53:23,873 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-21
+2026-12-15 22:53:25,070 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-22
+2026-12-15 22:53:26,266 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-23
+2026-12-15 22:53:27,474 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-24
+2026-12-15 22:53:28,657 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-25
+2026-12-15 22:53:29,864 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-26
+2026-12-15 22:53:30,091 INFO o.a.j.r.Summariser: summary +    735 in 00:00:30 =   24.6/s Avg:     1 Min:     0 Max:     6 Err:     0 (0.00%) Active: 26 Started: 26 Finished: 0
+2026-12-15 22:53:30,091 INFO o.a.j.r.Summariser: summary =    736 in 00:00:30 =   24.1/s Avg:     1 Min:     0 Max:    52 Err:     0 (0.00%)
+2026-12-15 22:53:31,060 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-27
+2026-12-15 22:53:32,255 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-28
+2026-12-15 22:53:33,461 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-29
+2026-12-15 22:53:34,642 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-30
+2026-12-15 22:53:35,853 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-31
+2026-12-15 22:53:37,053 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-32
+2026-12-15 22:53:38,240 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-33
+2026-12-15 22:53:39,451 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-34
+2026-12-15 22:53:40,635 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-35
+2026-12-15 22:53:41,835 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-36
+2026-12-15 22:53:43,043 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-37
+2026-12-15 22:53:44,229 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-38
+2026-12-15 22:53:45,444 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-39
+2026-12-15 22:53:46,641 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-40
+2026-12-15 22:53:47,839 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-41
+2026-12-15 22:53:49,034 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-42
+2026-12-15 22:53:50,228 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-43
+2026-12-15 22:53:51,420 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-44
+2026-12-15 22:53:52,618 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-45
+2026-12-15 22:53:53,813 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-46
+2026-12-15 22:53:55,012 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-47
+2026-12-15 22:53:56,226 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-48
+2026-12-15 22:53:57,422 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-49
+2026-12-15 22:53:58,616 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-50
+2026-12-15 22:53:59,805 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-51
+2026-12-15 22:54:00,005 INFO o.a.j.r.Summariser: summary +   2203 in 00:00:30 =   73.6/s Avg:     0 Min:     0 Max:     6 Err:     0 (0.00%) Active: 51 Started: 51 Finished: 0
+2026-12-15 22:54:00,005 INFO o.a.j.r.Summariser: summary =   2939 in 00:01:00 =   48.7/s Avg:     0 Min:     0 Max:    52 Err:     0 (0.00%)
+2026-12-15 22:54:01,017 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-52
+2026-12-15 22:54:02,215 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-53
+2026-12-15 22:54:03,413 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-54
+2026-12-15 22:54:04,592 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-55
+2026-12-15 22:54:05,795 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-56
+2026-12-15 22:54:06,991 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-57
+2026-12-15 22:54:08,189 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-58
+2026-12-15 22:54:09,389 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-59
+2026-12-15 22:54:10,587 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-60
+2026-12-15 22:54:11,787 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-61
+2026-12-15 22:54:12,986 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-62
+2026-12-15 22:54:14,184 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-63
+2026-12-15 22:54:15,383 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-64
+2026-12-15 22:54:16,581 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-65
+2026-12-15 22:54:17,781 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-66
+2026-12-15 22:54:18,980 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-67
+2026-12-15 22:54:20,183 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-68
+2026-12-15 22:54:21,379 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-69
+2026-12-15 22:54:22,587 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-70
+2026-12-15 22:54:23,782 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-71
+2026-12-15 22:54:24,980 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-72
+2026-12-15 22:54:26,177 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-73
+2026-12-15 22:54:27,374 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-74
+2026-12-15 22:54:28,564 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-75
+2026-12-15 22:54:29,757 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-76
+2026-12-15 22:54:30,003 INFO o.a.j.r.Summariser: summary +   3682 in 00:00:30 =  122.7/s Avg:     0 Min:     0 Max:     2 Err:     0 (0.00%) Active: 76 Started: 76 Finished: 0
+2026-12-15 22:54:30,003 INFO o.a.j.r.Summariser: summary =   6621 in 00:01:30 =   73.2/s Avg:     0 Min:     0 Max:    52 Err:     0 (0.00%)
+2026-12-15 22:54:30,955 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-77
+2026-12-15 22:54:32,153 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-78
+2026-12-15 22:54:33,350 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-79
+2026-12-15 22:54:34,550 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-80
+2026-12-15 22:54:35,748 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-81
+2026-12-15 22:54:36,946 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-82
+2026-12-15 22:54:38,147 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-83
+2026-12-15 22:54:39,341 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-84
+2026-12-15 22:54:40,534 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-85
+2026-12-15 22:54:41,733 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-86
+2026-12-15 22:54:42,930 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-87
+2026-12-15 22:54:44,126 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-88
+2026-12-15 22:54:45,323 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-89
+2026-12-15 22:54:46,525 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-90
+2026-12-15 22:54:47,723 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-91
+2026-12-15 22:54:48,923 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-92
+2026-12-15 22:54:50,116 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-93
+2026-12-15 22:54:51,319 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-94
+2026-12-15 22:54:52,513 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-95
+2026-12-15 22:54:53,711 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-96
+2026-12-15 22:54:54,911 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-97
+2026-12-15 22:54:56,110 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-98
+2026-12-15 22:54:57,308 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-99
+2026-12-15 22:54:58,508 INFO o.a.j.t.JMeterThread: Thread started: Booking users 1-100
+2026-12-15 22:55:00,002 INFO o.a.j.r.Summariser: summary +   5102 in 00:00:30 =  170.1/s Avg:     0 Min:     0 Max:     7 Err:     0 (0.00%) Active: 100 Started: 100 Finished: 0
+2026-12-15 22:55:00,002 INFO o.a.j.r.Summariser: summary =  11723 in 00:02:00 =   97.4/s Avg:     0 Min:     0 Max:    52 Err:     0 (0.00%)
+2026-12-15 22:55:30,005 INFO o.a.j.r.Summariser: summary +   5836 in 00:00:30 =  194.5/s Avg:     0 Min:     0 Max:     3 Err:     0 (0.00%) Active: 100 Started: 100 Finished: 0
+2026-12-15 22:55:30,006 INFO o.a.j.r.Summariser: summary =  17559 in 00:02:30 =  116.7/s Avg:     0 Min:     0 Max:    52 Err:     0 (0.00%)
+2026-12-15 22:56:00,002 INFO o.a.j.r.Summariser: summary +   5809 in 00:00:30 =  193.7/s Avg:     0 Min:     0 Max:     2 Err:     0 (0.00%) Active: 100 Started: 100 Finished: 0
+2026-12-15 22:56:00,002 INFO o.a.j.r.Summariser: summary =  23368 in 00:03:00 =  129.5/s Avg:     0 Min:     0 Max:    52 Err:     0 (0.00%)
+2026-12-15 22:56:30,008 INFO o.a.j.r.Summariser: summary +   5861 in 00:00:30 =  195.3/s Avg:     0 Min:     0 Max:     8 Err:     0 (0.00%) Active: 100 Started: 100 Finished: 0
+2026-12-15 22:56:30,009 INFO o.a.j.r.Summariser: summary =  29229 in 00:03:30 =  138.9/s Avg:     0 Min:     0 Max:    52 Err:     0 (0.00%)
+2026-12-15 22:56:58,527 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-53
+2026-12-15 22:56:58,564 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-85
+2026-12-15 22:56:58,572 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-33
+2026-12-15 22:56:58,962 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-59
+2026-12-15 22:56:59,002 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-56
+2026-12-15 22:56:59,013 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-10
+2026-12-15 22:56:59,024 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-75
+2026-12-15 22:56:59,031 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-58
+2026-12-15 22:56:59,039 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-82
+2026-12-15 22:56:59,042 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-13
+2026-12-15 22:56:59,047 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-46
+2026-12-15 22:56:59,050 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-41
+2026-12-15 22:56:59,065 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-21
+2026-12-15 22:56:59,072 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-9
+2026-12-15 22:56:59,100 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-5
+2026-12-15 22:56:59,120 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-19
+2026-12-15 22:56:59,145 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-88
+2026-12-15 22:56:59,157 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-54
+2026-12-15 22:56:59,164 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-6
+2026-12-15 22:56:59,168 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-15
+2026-12-15 22:56:59,168 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-72
+2026-12-15 22:56:59,195 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-49
+2026-12-15 22:56:59,226 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-66
+2026-12-15 22:56:59,252 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-18
+2026-12-15 22:56:59,252 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-64
+2026-12-15 22:56:59,253 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-63
+2026-12-15 22:56:59,255 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-80
+2026-12-15 22:56:59,266 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-60
+2026-12-15 22:56:59,296 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-30
+2026-12-15 22:56:59,298 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-20
+2026-12-15 22:56:59,316 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-74
+2026-12-15 22:56:59,321 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-28
+2026-12-15 22:56:59,338 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-4
+2026-12-15 22:56:59,344 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-86
+2026-12-15 22:56:59,345 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-17
+2026-12-15 22:56:59,351 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-55
+2026-12-15 22:56:59,356 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-1
+2026-12-15 22:56:59,366 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-76
+2026-12-15 22:56:59,392 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-31
+2026-12-15 22:56:59,396 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-42
+2026-12-15 22:56:59,403 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-14
+2026-12-15 22:56:59,406 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-78
+2026-12-15 22:56:59,414 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-57
+2026-12-15 22:56:59,414 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-3
+2026-12-15 22:56:59,420 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-35
+2026-12-15 22:56:59,434 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-91
+2026-12-15 22:56:59,435 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-71
+2026-12-15 22:56:59,440 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-36
+2026-12-15 22:56:59,446 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-93
+2026-12-15 22:56:59,452 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-96
+2026-12-15 22:56:59,467 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-73
+2026-12-15 22:56:59,471 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-51
+2026-12-15 22:56:59,471 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-26
+2026-12-15 22:56:59,478 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-27
+2026-12-15 22:56:59,481 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-68
+2026-12-15 22:56:59,482 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-67
+2026-12-15 22:56:59,483 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-7
+2026-12-15 22:56:59,490 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-48
+2026-12-15 22:56:59,492 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-11
+2026-12-15 22:56:59,505 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-39
+2026-12-15 22:56:59,519 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-47
+2026-12-15 22:56:59,531 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-83
+2026-12-15 22:56:59,532 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-24
+2026-12-15 22:56:59,543 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-77
+2026-12-15 22:56:59,555 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-84
+2026-12-15 22:56:59,555 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-12
+2026-12-15 22:56:59,558 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-16
+2026-12-15 22:56:59,567 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-100
+2026-12-15 22:56:59,572 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-34
+2026-12-15 22:56:59,577 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-25
+2026-12-15 22:56:59,579 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-44
+2026-12-15 22:56:59,582 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-8
+2026-12-15 22:56:59,583 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-94
+2026-12-15 22:56:59,584 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-2
+2026-12-15 22:56:59,584 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-29
+2026-12-15 22:56:59,590 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-89
+2026-12-15 22:56:59,590 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-97
+2026-12-15 22:56:59,595 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-50
+2026-12-15 22:56:59,597 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-61
+2026-12-15 22:56:59,606 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-45
+2026-12-15 22:56:59,612 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-81
+2026-12-15 22:56:59,629 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-40
+2026-12-15 22:56:59,630 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-23
+2026-12-15 22:56:59,631 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-22
+2026-12-15 22:56:59,632 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-99
+2026-12-15 22:56:59,632 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-69
+2026-12-15 22:56:59,642 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-43
+2026-12-15 22:56:59,648 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-90
+2026-12-15 22:56:59,659 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-37
+2026-12-15 22:56:59,663 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-38
+2026-12-15 22:56:59,670 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-32
+2026-12-15 22:56:59,690 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-62
+2026-12-15 22:56:59,716 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-52
+2026-12-15 22:56:59,748 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-65
+2026-12-15 22:56:59,752 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-70
+2026-12-15 22:56:59,767 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-79
+2026-12-15 22:56:59,778 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-87
+2026-12-15 22:56:59,784 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-95
+2026-12-15 22:56:59,787 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-92
+2026-12-15 22:56:59,799 INFO o.a.j.t.JMeterThread: Thread finished: Booking users 1-98
+2026-12-15 22:56:59,799 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-12-15 22:56:59,799 INFO o.a.j.s.FileServer: Close: ../data/bookings.csv
+2026-12-15 22:56:59,799 INFO o.a.j.r.Summariser: summary +   5764 in 00:00:30 =  193.5/s Avg:     0 Min:     0 Max:     2 Err:     0 (0.00%) Active: 0 Started: 100 Finished: 100
+2026-12-15 22:56:59,800 INFO o.a.j.r.Summariser: summary =  34993 in 00:04:00 =  145.7/s Avg:     0 Min:     0 Max:    52 Err:     0 (0.00%)
+2026-12-15 22:56:59,800 INFO o.a.j.JMeter: Generating Dashboard
+2026-12-15 22:56:59,800 INFO o.a.j.r.d.ReportGenerator: Flushing result collector before report Generation
+2026-12-15 22:56:59,809 INFO o.a.j.r.p.NormalizerSampleConsumer: Using format, 'ms', to parse timeStamp field
+2026-12-15 22:57:00,641 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.AggregateConsumer#stopProducing(): beginDate produced 0 samples
+2026-12-15 22:57:00,641 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.AggregateConsumer#stopProducing(): endDate produced 0 samples
+2026-12-15 22:57:00,642 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.ApdexSummaryConsumer#stopProducing(): apdexSummary produced 0 samples
+2026-12-15 22:57:00,642 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.RequestsSummaryConsumer#stopProducing(): requestsSummary produced 0 samples
+2026-12-15 22:57:00,655 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.StatisticsSummaryConsumer#stopProducing(): statisticsSummary produced 0 samples
+2026-12-15 22:57:00,657 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.Top5ErrorsBySamplerConsumer#stopProducing(): top5ErrorsBySampler produced 0 samples
+2026-12-15 22:57:00,657 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.ErrorsSummaryConsumer#stopProducing(): errorsSummary produced 0 samples
+2026-12-15 22:57:00,657 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.HitsPerSecondGraphConsumer#stopProducing(): hitsPerSecond produced 0 samples
+2026-12-15 22:57:00,836 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.LatencyVSRequestGraphConsumer#stopProducing(): latencyVsRequest produced 0 samples
+2026-12-15 22:57:00,840 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.SyntheticResponseTimeDistributionGraphConsumer#stopProducing(): syntheticResponseTimeDistribution produced 0 samples
+2026-12-15 22:57:00,840 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.BytesThroughputGraphConsumer#stopProducing(): bytesThroughputOverTime produced 0 samples
+2026-12-15 22:57:00,841 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.CodesPerSecondGraphConsumer#stopProducing(): codesPerSecond produced 0 samples
+2026-12-15 22:57:00,950 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeVSRequestGraphConsumer#stopProducing(): responseTimeVsRequest produced 0 samples
+2026-12-15 22:57:00,952 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): startIntervalControlerFilter produced 244951 samples
+2026-12-15 22:57:00,953 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TotalTPSGraphConsumer#stopProducing(): totalTPS produced 0 samples
+2026-12-15 22:57:00,953 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ActiveThreadsGraphConsumer#stopProducing(): activeThreadsOverTime produced 0 samples
+2026-12-15 22:57:00,953 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TimeVSThreadGraphConsumer#stopProducing(): timeVsThreads produced 0 samples
+2026-12-15 22:57:00,954 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeDistributionGraphConsumer#stopProducing(): responseTimeDistribution produced 0 samples
+2026-12-15 22:57:00,954 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TransactionsPerSecondGraphConsumer#stopProducing(): transactionsPerSecond produced 0 samples
+2026-12-15 22:57:00,954 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimePercentilesGraphConsumer#stopProducing(): responseTimePercentiles produced 0 samples
+2026-12-15 22:57:00,957 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimePercentilesOverTimeGraphConsumer#stopProducing(): responseTimePercentilesOverTime produced 0 samples
+2026-12-15 22:57:00,958 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeOverTimeGraphConsumer#stopProducing(): responseTimesOverTime produced 0 samples
+2026-12-15 22:57:00,958 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ConnectTimeOverTimeGraphConsumer#stopProducing(): connectTimeOverTime produced 0 samples
+2026-12-15 22:57:00,958 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.LatencyOverTimeGraphConsumer#stopProducing(): latenciesOverTime produced 0 samples
+2026-12-15 22:57:00,958 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): nameFilter produced 524895 samples
+2026-12-15 22:57:00,958 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): dateRangeFilter produced 104979 samples
+2026-12-15 22:57:00,958 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.NormalizerSampleConsumer#stopProducing(): normalizer produced 34993 samples
+2026-12-15 22:57:00,959 INFO o.a.j.r.p.CsvFileSampleSource: produce(): 34993 samples produced in 1s 125 ms on channel 0
+2026-12-15 22:57:00,959 INFO o.a.j.r.d.ReportGenerator: Exporting data using exporter:'json' of className:'org.apache.jmeter.report.dashboard.JsonExporter'
+2026-12-15 22:57:01,024 INFO o.a.j.r.d.JsonExporter: Found data for consumer statisticsSummary in context
+2026-12-15 22:57:01,024 INFO o.a.j.r.d.JsonExporter: Creating statistics for overall
+2026-12-15 22:57:01,025 INFO o.a.j.r.d.JsonExporter: Creating statistics for other transactions
+2026-12-15 22:57:01,025 INFO o.a.j.r.d.JsonExporter: Checking output folder
+2026-12-15 22:57:01,026 INFO o.a.j.r.d.JsonExporter: Writing statistics JSON to /home/runner/work/Automation-Portfolio/Automation-Portfolio/api-performance/reports/jmeter/stress/dashboard/statistics.json
+2026-12-15 22:57:01,070 INFO o.a.j.r.d.ReportGenerator: Exporting data using exporter:'html' of className:'org.apache.jmeter.report.dashboard.HtmlTemplateExporter'
+2026-12-15 22:57:01,072 INFO o.a.j.r.d.HtmlTemplateExporter: Will generate dashboard in folder: /home/runner/work/Automation-Portfolio/Automation-Portfolio/api-performance/reports/jmeter/stress/dashboard
+2026-12-15 22:57:01,176 INFO o.a.j.r.d.HtmlTemplateExporter: Report will be generated in: /home/runner/work/Automation-Portfolio/Automation-Portfolio/api-performance/reports/jmeter/stress/dashboard, creating folder structure
+2026-12-15 22:57:01,181 INFO o.a.j.r.d.TemplateVisitor: Copying folder from '/home/runner/jmeter/bin/report-template' to '/home/runner/work/Automation-Portfolio/Automation-Portfolio/api-performance/reports/jmeter/stress/dashboard', got message: /home/runner/work/Automation-Portfolio/Automation-Portfolio/api-performance/reports/jmeter/stress/dashboard, found non empty folder with following content [/home/runner/work/Automation-Portfolio/Automation-Portfolio/api-performance/reports/jmeter/stress/dashboard/statistics.json], will be ignored
+2026-12-15 22:57:01,385 INFO o.a.j.JMeter: Dashboard generated
