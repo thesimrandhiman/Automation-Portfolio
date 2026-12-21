@@ -9,6 +9,9 @@ export const config: WebdriverIO.Config = {
   port: 4723,
   specs: ['./test/specs/**/*.e2e.ts'],
   maxInstances: 1,
+  // android doesn't need a display. on ubuntu 26.04 xvfb-run also closes fd 3, which node uses
+  // to talk to the workers, so they all crash with "write EINVAL"
+  autoXvfb: false,
 
   capabilities: [
     {
