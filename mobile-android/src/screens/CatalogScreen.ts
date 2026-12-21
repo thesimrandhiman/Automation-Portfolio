@@ -1,5 +1,5 @@
 import { BaseScreen } from './BaseScreen.js';
-import { byA11y, byId, byIdAndText, scrollToText } from '../utils/selectors.js';
+import { byA11y, byId, byIdAndText, byProductImage, scrollToText } from '../utils/selectors.js';
 import { parsePrice } from '../utils/money.js';
 
 export type SortOrder = 'nameAsc' | 'nameDesc' | 'priceAsc' | 'priceDesc';
@@ -38,7 +38,8 @@ class CatalogScreen extends BaseScreen {
   }
 
   async openProduct(name: string): Promise<void> {
-    await $(scrollToText(name)).click();
+    await $(scrollToText(name)).waitForDisplayed();
+    await $(byProductImage(name)).click();
   }
 }
 

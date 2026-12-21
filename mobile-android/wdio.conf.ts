@@ -48,12 +48,6 @@ export const config: WebdriverIO.Config = {
     ['allure', { outputDir: 'reports/allure-results', disableWebdriverStepsReporting: true }],
   ],
 
-  // fresh app for every test
-  beforeTest: async () => {
-    await driver.execute('mobile: clearApp', { appId: APP.package });
-    await driver.execute('mobile: activateApp', { appId: APP.package });
-  },
-
   // screenshot ends up in the allure report
   afterTest: async (_test, _context, { passed }) => {
     if (!passed) await driver.takeScreenshot();

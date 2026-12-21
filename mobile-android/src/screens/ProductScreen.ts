@@ -15,7 +15,8 @@ class ProductScreen extends BaseScreen {
   }
 
   async setQuantity(qty: number): Promise<void> {
-    await this.quantity.waitForDisplayed();
+    await this.name.waitForDisplayed();
+    await this.scrollTo('noTV');
     for (let current = Number(await this.quantity.getText()); current < qty; current++) {
       await this.increaseButton.click();
     }
@@ -23,6 +24,7 @@ class ProductScreen extends BaseScreen {
 
   async addToCart(qty = 1): Promise<void> {
     await this.setQuantity(qty);
+    await this.scrollTo('cartBt');
     await this.addToCartButton.click();
   }
 }

@@ -1,11 +1,10 @@
 import { BaseScreen } from './BaseScreen.js';
-import { byA11y, byId, byIdAndText, scrollToId } from '../utils/selectors.js';
+import { byA11y, byId, byIdAndText } from '../utils/selectors.js';
 import { type PaymentCard, type ShippingAddress } from '../data/testData.js';
 import { parsePrice } from '../utils/money.js';
 
 class CheckoutScreen extends BaseScreen {
-  // shipping (scrolling to each field, the form is longer than the screen)
-  field = (id: string) => $(scrollToId(id));
+  // shipping
   get toPaymentButton() { return $(byA11y('Saves user info for checkout')); }
   get fullNameError() { return $(byId('fullNameErrorTV')); }
   get address1Error() { return $(byId('address1ErrorTV')); }
@@ -25,6 +24,12 @@ class CheckoutScreen extends BaseScreen {
   get completeTitle() { return $(byIdAndText('completeTV', 'Checkout Complete')); }
   get continueShoppingButton() { return $(byA11y('Tap to open catalog')); }
 
+  // the forms can be longer than the screen
+  private async fill(id: string, value: string): Promise<void> {
+    await this.scrollTo(id);
+    await this.type($(byId(id)), value);
+  }
+
   async fillShipping(a: Partial<ShippingAddress>): Promise<void> {
     const fields: [keyof ShippingAddress, string][] = [
       ['fullName', 'fullNameET'], ['address1', 'address1ET'], ['address2', 'address2ET'],
@@ -32,17 +37,17 @@ class CheckoutScreen extends BaseScreen {
     ];
     for (const [key, id] of fields) {
       const value = a[key];
-      if (value) await this.type(this.field(id), value);
+      if (value) await this.fill(id, value);
     }
     await this.toPaymentButton.click();
   }
 
   async fillPayment(card: PaymentCard): Promise<void> {
     await this.paymentTitle.waitForDisplayed();
-    await this.type(this.field('nameET'), card.name);
-    await this.type(this.field('cardNumberET'), card.number);
-    await this.type(this.field('expirationDateET'), card.expiry);
-    await this.type(this.field('securityCodeET'), card.cvv);
+    await this.fill('nameET', card.name);
+    await this.fill('cardNumberET', card.number);
+    await this.fill('expirationDateET', card.expiry);
+    await this.fill('securityCodeET', card.cvv);
     await this.reviewOrderButton.click();
   }
 

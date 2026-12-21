@@ -1,3 +1,4 @@
+import '../support/resetApp.js';
 import { expect } from '@wdio/globals';
 import CatalogScreen, { type SortOrder } from '../../src/screens/CatalogScreen.js';
 import ProductScreen from '../../src/screens/ProductScreen.js';
