@@ -81,7 +81,7 @@ jobs:
           path: |
             ~/.android/avd/*
             ~/.android/adb*
-          key: avd-${{ matrix.api-level }}-google_apis-x86_64-pixel_6
+          key: avd-${{ matrix.api-level }}-google_apis-x86_64-pixel_6-no-dialogs
 
       - name: create avd snapshot
         if: steps.avd-cache.outputs.cache-hit != 'true'
@@ -94,7 +94,9 @@ jobs:
           force-avd-creation: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: false
-          script: echo "avd snapshot created"
+          # the emulator is slow enough that the launcher hangs, and android's "isn't responding"
+          # dialog then covers the app. saved in the snapshot so it's off from the start
+          script: adb shell settings put global hide_error_dialogs 1
 
       - name: run tests
         uses: reactivecircus/android-emulator-runner@v2
@@ -111,6 +113,7 @@ jobs:
           working-directory: mobile-android
           script: |
             adb devices
+            adb shell settings put global hide_error_dialogs 1
             if [ -n "$GREP" ]; then npx wdio run wdio.conf.ts --mochaOpts.grep "$GREP"; else npm test; fi
 
       - uses: actions/upload-artifact@v4
