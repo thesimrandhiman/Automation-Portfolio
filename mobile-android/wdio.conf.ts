@@ -30,6 +30,8 @@ export const config: WebdriverIO.Config = {
 
   logLevel: 'warn',
   bail: 0,
+  // mocha retries don't cover hooks, so a slow app start in beforeEach failed the whole file
+  specFileRetries: isCI ? 1 : 0,
   waitforTimeout: 15_000,
   connectionRetryTimeout: 240_000,
   connectionRetryCount: 2,

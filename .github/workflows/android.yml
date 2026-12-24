@@ -75,29 +75,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - uses: actions/cache@v4
-        id: avd-cache
-        with:
-          path: |
-            ~/.android/avd/*
-            ~/.android/adb*
-          key: avd-${{ matrix.api-level }}-google_apis-x86_64-pixel_6-no-dialogs
-
-      - name: create avd snapshot
-        if: steps.avd-cache.outputs.cache-hit != 'true'
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: ${{ matrix.api-level }}
-          target: google_apis
-          profile: pixel_6
-          arch: x86_64
-          force-avd-creation: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          disable-animations: false
-          # the emulator is slow enough that the launcher hangs, and android's "isn't responding"
-          # dialog then covers the app. saved in the snapshot so it's off from the start
-          script: adb shell settings put global hide_error_dialogs 1
-
+      # cold boot every time. a cached snapshot sometimes came back without system services running
       - name: run tests
         uses: reactivecircus/android-emulator-runner@v2
         env:
@@ -107,13 +85,17 @@ jobs:
           target: google_apis
           profile: pixel_6
           arch: x86_64
-          force-avd-creation: false
-          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          cores: 4
+          ram-size: 4096M
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           working-directory: mobile-android
+          # launcher can hang while booting and its "isn't responding" dialog covers the app,
+          # so turn those off and close any that are already open
           script: |
             adb devices
             adb shell settings put global hide_error_dialogs 1
+            adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
             if [ -n "$GREP" ]; then npx wdio run wdio.conf.ts --mochaOpts.grep "$GREP"; else npm test; fi
 
       - uses: actions/upload-artifact@v4

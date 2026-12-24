@@ -18,7 +18,8 @@ class CatalogScreen extends BaseScreen {
   get productPrices() { return $$(byId('priceTV')); }
 
   async waitForLoaded(): Promise<void> {
-    await this.title.waitForDisplayed({ timeout: 30_000 });
+    // splash screen can take a while on the ci emulator
+    await this.title.waitForDisplayed({ timeout: 60_000 });
     await this.productTitles[0].waitForDisplayed();
   }
 
